@@ -1,0 +1,42 @@
+name: 🧪 Publish snapshot
+
+# DRAFT ONLY: every push to this branch publishes VERSION_NAME (a -SNAPSHOT version) to the
+# Central Portal snapshot repository, https://central.sonatype.com/repository/maven-snapshots/.
+# Snapshots can be overwritten and expire after about 90 days; nothing reaches Maven Central.
+on:
+  push:
+    branches: [ chore/maven-central-publishing ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-snapshot
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish snapshot
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GRADLE_OPTS: "-Xmx4g -Dkotlin.daemon.jvm.options=-Xmx3g"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the version is a snapshot
+        run: |
+          version="$(grep -E '^VERSION_NAME=' gradle.properties | cut -d= -f2)"
+          case "$version" in
+            *-SNAPSHOT) echo "Publishing $version" ;;
+            *) echo "::error::VERSION_NAME=$version is not a -SNAPSHOT version; this workflow never publishes releases."; exit 1 ;;
+          esac
+      - uses: gradle/actions/wrapper-validation@v4
+      - uses: ./.github/actions/setup-java
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Publish the snapshot
+        run: ./gradlew publishToMavenCentral --no-configuration-cache --stacktrace
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_KEY_PASSWORD }}
