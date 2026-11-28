@@ -1,3 +1,6 @@
+import com.vanniktech.maven.publish.AndroidSingleVariantLibrary
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.SourcesJar
 import kotlinx.kover.gradle.plugin.dsl.AggregationType
 import kotlinx.kover.gradle.plugin.dsl.CoverageUnit
 
@@ -6,6 +9,7 @@ plugins {
     alias(libs.plugins.detekt)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kover)
+    alias(libs.plugins.vanniktech.maven.publish)
 }
 
 android {
@@ -122,4 +126,14 @@ dependencies {
     kover(project(":cabitools-sdk-domain"))
     kover(project(":cabitools-sdk-infrastructure"))
     kover(project(":cabitools-sdk-presentation"))
+}
+
+// Maven Central: coordinates and POM come from gradle.properties. Signed only when a key is given
+// (CI release), so publishToMavenLocal works without secrets.
+mavenPublishing {
+    configure(AndroidSingleVariantLibrary(javadocJar = JavadocJar.Empty(), sourcesJar = SourcesJar.Sources(), variant = "release"))
+    publishToMavenCentral(automaticRelease = true)
+    if (providers.gradleProperty("signingInMemoryKey").isPresent) {
+        signAllPublications()
+    }
 }

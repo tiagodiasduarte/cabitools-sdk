@@ -1,3 +1,7 @@
+import com.vanniktech.maven.publish.AndroidSingleVariantLibrary
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.SourcesJar
+
 // Presentation layer: Compose screens, ViewModels, Navigation 3 and resources. Gets everything
 // it needs through PresentationDependencies; knows nothing about infrastructure.
 plugins {
@@ -5,6 +9,7 @@ plugins {
     alias(libs.plugins.detekt)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kover)
+    alias(libs.plugins.vanniktech.maven.publish)
 }
 
 android {
@@ -71,4 +76,14 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
+}
+
+// Maven Central: coordinates and POM come from gradle.properties. Signed only when a key is given
+// (CI release), so publishToMavenLocal works without secrets.
+mavenPublishing {
+    configure(AndroidSingleVariantLibrary(javadocJar = JavadocJar.Empty(), sourcesJar = SourcesJar.Sources(), variant = "release"))
+    publishToMavenCentral(automaticRelease = true)
+    if (providers.gradleProperty("signingInMemoryKey").isPresent) {
+        signAllPublications()
+    }
 }

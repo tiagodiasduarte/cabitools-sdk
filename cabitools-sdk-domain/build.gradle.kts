@@ -1,3 +1,6 @@
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.SourcesJar
+import com.vanniktech.maven.publish.KotlinJvm
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 // Domain layer: models, repository interfaces and use cases. Pure Kotlin, so the build
@@ -6,6 +9,7 @@ plugins {
     alias(libs.plugins.detekt)
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.kover)
+    alias(libs.plugins.vanniktech.maven.publish)
 }
 
 java {
@@ -32,4 +36,14 @@ dependencies {
     api(libs.kotlinx.coroutines.core)
 
     testImplementation(libs.junit)
+}
+
+// Maven Central: coordinates and POM come from gradle.properties. Signed only when a key is given
+// (CI release), so publishToMavenLocal works without secrets.
+mavenPublishing {
+    configure(KotlinJvm(javadocJar = JavadocJar.Empty(), sourcesJar = SourcesJar.Sources()))
+    publishToMavenCentral(automaticRelease = true)
+    if (providers.gradleProperty("signingInMemoryKey").isPresent) {
+        signAllPublications()
+    }
 }

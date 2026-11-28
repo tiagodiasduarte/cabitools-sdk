@@ -2,8 +2,8 @@
 
 ## 1. Publishing setup
 
-- [ ] 1.1 Add the `com.vanniktech.maven.publish` plugin (0.37.0) to the catalog, the shared POM properties and `VERSION_NAME=0.1.0-alpha01` to `gradle.properties`, and an MIT `LICENSE`. Verify with `./gradlew help --configuration-cache`
-- [ ] 1.2 Apply the plugin to the five published modules with their artifact ids, release-variant publications with sources and an empty Javadoc jar, and signing only when a key is present. Verify that `./gradlew publishToMavenLocal` produces the five artifacts in `~/.m2` with signed-off POMs that list the layer modules as runtime dependencies of the application module
+- [x] 1.1 Add the `com.vanniktech.maven.publish` plugin (0.37.0) to the catalog, the shared POM properties and `VERSION_NAME=0.1.0-alpha01` to `gradle.properties`, and an MIT `LICENSE`. Verify with `./gradlew help --configuration-cache`
+- [x] 1.2 Apply the plugin to the five published modules with their artifact ids, release-variant publications with sources and an empty Javadoc jar, and signing only when a key is present. Verify that `./gradlew publishToMavenLocal` produces the five artifacts in `~/.m2` with signed-off POMs that list the layer modules as runtime dependencies of the application module
 
 ## 2. Verification
 
