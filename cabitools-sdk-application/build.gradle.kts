@@ -132,7 +132,10 @@ dependencies {
 // (CI release), so publishToMavenLocal works without secrets.
 mavenPublishing {
     configure(AndroidSingleVariantLibrary(javadocJar = JavadocJar.Empty(), sourcesJar = SourcesJar.Sources(), variant = "release"))
-    publishToMavenCentral(automaticRelease = true)
+    // Releases automatically unless -PcabitoolsAutomaticRelease=false (upload only, to check and drop in the portal).
+    publishToMavenCentral(
+        automaticRelease = providers.gradleProperty("cabitoolsAutomaticRelease").map(String::toBoolean).getOrElse(true),
+    )
     if (providers.gradleProperty("signingInMemoryKey").isPresent) {
         signAllPublications()
     }
