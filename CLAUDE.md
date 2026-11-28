@@ -26,6 +26,7 @@ Dependency rules: domain ← infrastructure, domain ← presentation, and applic
 ./gradlew detekt                        # static analysis (config/detekt/detekt.yml)
 ./gradlew :cabitools-sdk-application:koverHtmlReport :cabitools-sdk-application:koverVerify   # merged SDK coverage and the 90% minimum
 ./gradlew checkNoOpApi                  # application module and its no-op must expose the same public API
+./gradlew publishToMavenLocal           # publish the five SDK artifacts to ~/.m2, unsigned, to test them in an app
 
 # single test class / method
 ./gradlew :cabitools-sdk-presentation:testDebugUnitTest --tests "pt.tiagodiasduarte.cabitools.sdk.presentation.SettingsViewModelTest"
@@ -36,6 +37,12 @@ Dependency rules: domain ← infrastructure, domain ← presentation, and applic
 CI (`.github/workflows/ci.yml`) runs on PRs into `develop` and `main`: build, unit tests with the coverage check, lint, detekt and `checkNoOpApi`. The `🏁 Finish` job aggregates the result.
 
 Framework-dependent SDK code (`Cabitools.open`, PackageManager/`Build` access, the Compose screen) is unit tested with Robolectric so Kover can measure it; Kover excludes the Activity, `di` and `theme` packages and `@Composable`/`@Preview` functions.
+
+## Releases
+
+The SDK is published to Maven Central as `pt.tiagodiasduarte.cabitools:<module>:<version>` (namespace `pt.tiagodiasduarte`, verified on the Sonatype Central Portal) with `com.vanniktech.maven.publish`: the application module, its no-op and the three layer modules. Shared POM data and `VERSION_NAME` are in the root `gradle.properties`; each published module sets `POM_ARTIFACT_ID`/`POM_NAME`/`POM_DESCRIPTION` in its own `gradle.properties`. Published versions can't be deleted or replaced, so test with `publishToMavenLocal` first and use pre-release versions (`0.1.0-alpha01`, `-alpha02`, …, `-beta01`, `-rc01`) until the API is stable.
+
+To release: set `VERSION_NAME`, merge `develop` into `main`, then push the tag `v<VERSION_NAME>` from `main`. `.github/workflows/release.yml` checks that the tag matches `VERSION_NAME` and is on `main`, runs the checks, and runs `publishToMavenCentral` (uploads and releases). Signing happens only when the `signingInMemoryKey` property is set (CI secrets `SIGNING_KEY`/`SIGNING_KEY_PASSWORD`; `MAVEN_CENTRAL_USERNAME`/`MAVEN_CENTRAL_PASSWORD` are the portal user token). The SDK is MIT licensed (`LICENSE`).
 
 ## Build setup
 

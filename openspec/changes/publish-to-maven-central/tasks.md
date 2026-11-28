@@ -7,13 +7,13 @@
 
 ## 2. Verification
 
-- [ ] 2.1 Build the interview project's listing debug and release variants against the artifacts from `mavenLocal()` (temporarily replacing the composite build), then revert that change. Verify that both variants build and the debug app records HTTP calls on an emulator
-- [ ] 2.2 Run `./gradlew assembleDebug test :cabitools-sdk-application:koverVerify lint detekt checkNoOpApi` and verify that all pass
+- [x] 2.1 Build the interview project's listing debug and release variants against the artifacts from `mavenLocal()` (temporarily replacing the composite build), then revert that change. Verify that both variants build and the debug app records HTTP calls on an emulator
+- [x] 2.2 Run `./gradlew assembleDebug test :cabitools-sdk-application:koverVerify lint detekt checkNoOpApi` and verify that all pass
 
 ## 3. Release workflow and docs
 
-- [ ] 3.1 Add `.github/workflows/release.yml` (tag `v*` on `main`, tag/version check, checks, `publishAndReleaseToMavenCentral` with the secrets). Verify that the YAML is valid and the version check fails for a mismatched tag
-- [ ] 3.2 Document the Maven Central coordinates, the OkHttp 4.12+ requirement and the release steps in the README and `CLAUDE.md`. Verify that the README's coordinates match the published artifact ids and `VERSION_NAME`
+- [x] 3.1 Add `.github/workflows/release.yml` (tag `v*` on `main`, tag/version check, checks, `publishAndReleaseToMavenCentral` with the secrets). Verify that the YAML is valid and the version check fails for a mismatched tag
+- [x] 3.2 Document the Maven Central coordinates, the OkHttp 4.12+ requirement and the release steps in the README and `CLAUDE.md`. Verify that the README's coordinates match the published artifact ids and `VERSION_NAME`
 
 ## Workflow follow-up
 

@@ -38,7 +38,7 @@ Modules call `signAllPublications()` only when the `signingInMemoryKey` Gradle p
 
 1. Fail unless the tag equals `v` + `VERSION_NAME` and the tagged commit is on `main`.
 2. Run the same checks as CI (tests with the coverage minimum, lint, detekt, `checkNoOpApi`).
-3. Run `./gradlew publishAndReleaseToMavenCentral` with the four secrets passed as `ORG_GRADLE_PROJECT_*` environment variables.
+3. Run `./gradlew publishToMavenCentral` with the four secrets passed as `ORG_GRADLE_PROJECT_*` environment variables. In plugin 0.37, `publishToMavenCentral(automaticRelease = true)` uploads and releases in one task; the tag check is a small script, `.github/scripts/check-release-tag.sh`.
 
 Automatic release, so the deployment is published without a manual step in the portal. Alternative: upload only and release by hand in the portal, which gives a last look at the files but adds a manual step to every release. Local verification covers that check before the first release.
 
