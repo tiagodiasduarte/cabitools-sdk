@@ -1,6 +1,11 @@
+import com.vanniktech.maven.publish.AndroidSingleVariantLibrary
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.SourcesJar
+
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.detekt)
+    alias(libs.plugins.vanniktech.maven.publish)
 }
 
 // Production stand-in for :sdk. Same public API (same package and declarations), no behavior:
@@ -46,4 +51,17 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.okhttp)
     testImplementation(libs.okhttp.mockwebserver)
+}
+
+// Maven Central: coordinates and POM come from gradle.properties. Signed only when a key is given
+// (CI release), so publishToMavenLocal works without secrets.
+mavenPublishing {
+    configure(AndroidSingleVariantLibrary(javadocJar = JavadocJar.Empty(), sourcesJar = SourcesJar.Sources(), variant = "release"))
+    // Releases automatically unless -PcabitoolsAutomaticRelease=false (upload only, to check and drop in the portal).
+    publishToMavenCentral(
+        automaticRelease = providers.gradleProperty("cabitoolsAutomaticRelease").map(String::toBoolean).getOrElse(true),
+    )
+    if (providers.gradleProperty("signingInMemoryKey").isPresent) {
+        signAllPublications()
+    }
 }

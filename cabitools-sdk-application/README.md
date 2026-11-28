@@ -10,10 +10,34 @@ An in-app tools screen for my own apps. It shows these sections, in this order:
 
 ## Integration
 
-Use `:cabitools-sdk-application` in debug and QA builds, and `:cabitools-sdk-application-no-op`
-in production builds. The no-op has the
-same public API and does nothing, so your code compiles unchanged in every build, and production
-never records traffic or ships the screen:
+Cabitools is published to Maven Central (first release: `0.1.0-alpha01`). Use the SDK in debug
+and QA builds, and the no-op in production builds. The no-op has the same public API and does nothing, so your code compiles unchanged in
+every build, and production never records traffic or ships the screen:
+
+```kotlin
+dependencies {
+    debugImplementation("pt.tiagodiasduarte.cabitools:cabitools-sdk-application:0.1.0-alpha01")
+    releaseImplementation("pt.tiagodiasduarte.cabitools:cabitools-sdk-application-no-op:0.1.0-alpha01")
+}
+```
+
+Only `mavenCentral()` is needed. Declare just these two artifacts: the layer modules
+(`cabitools-sdk-domain`, `-infrastructure`, `-presentation`) come in as their dependencies.
+For another build type that should include the SDK, such as a `qa` build, add the same line
+with that build type's configuration (`"qaImplementation"(...)`).
+
+To try unreleased changes, use a snapshot (`0.1.0-SNAPSHOT`) from the snapshot repository.
+Snapshots change without notice and expire after about 90 days; Gradle caches them for 24 hours,
+so build with `--refresh-dependencies` to pick up a new one:
+
+```kotlin
+// settings.gradle.kts, in dependencyResolutionManagement.repositories
+maven("https://central.sonatype.com/repository/maven-snapshots/") {
+    mavenContent { snapshotsOnly() }
+}
+```
+
+Inside this repository, the sample app uses the modules directly:
 
 ```kotlin
 dependencies {
@@ -90,6 +114,7 @@ What to know:
 ## Requirements
 
 - minSdk 24
+- OkHttp 4.12 or later in the host app (the SDK uses your app's OkHttp; it is not a dependency of the artifacts)
 - compileSdk 37.1 or later in the host app (required by the AndroidX versions the SDK uses)
 
 ## Architecture
@@ -115,3 +140,7 @@ are public to host apps (`explicitApi()` is enabled). The layer modules make pub
 another SDK module uses, and the application module depends on them with `implementation`, so
 none of it reaches host apps. `:cabitools-sdk-application-no-op` must expose exactly the same
 public API: `./gradlew checkNoOpApi` fails when the two differ.
+
+## License
+
+MIT, see [LICENSE](../LICENSE).

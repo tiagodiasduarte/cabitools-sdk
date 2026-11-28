@@ -1,0 +1,40 @@
+name: 🚀 Release
+
+# Publishes the SDK to Maven Central when a version tag is pushed, for example:
+#   git tag v0.1.0-alpha01 && git push origin v0.1.0-alpha01
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to Maven Central
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GRADLE_OPTS: "-Xmx4g -Dkotlin.daemon.jvm.options=-Xmx3g"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check the tag matches VERSION_NAME and is on main
+        run: ./.github/scripts/check-release-tag.sh "$GITHUB_REF_NAME" "$GITHUB_SHA"
+      - uses: gradle/actions/wrapper-validation@v4
+      - uses: ./.github/actions/setup-java
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run the checks
+        run: ./gradlew test :cabitools-sdk-application:koverVerify lint detekt checkNoOpApi --stacktrace
+      - name: Publish and release to Maven Central
+        run: ./gradlew publishToMavenCentral --no-configuration-cache --stacktrace
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_KEY_PASSWORD }}
