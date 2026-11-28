@@ -1,11 +1,11 @@
 name: 🧪 Publish snapshot
 
-# DRAFT ONLY: every push to this branch publishes VERSION_NAME (a -SNAPSHOT version) to the
-# Central Portal snapshot repository, https://central.sonatype.com/repository/maven-snapshots/.
-# Snapshots can be overwritten and expire after about 90 days; nothing reaches Maven Central.
+# Manual: Actions → "Publish snapshot" → Run workflow (pick the branch). Publishes VERSION_NAME,
+# which must be a -SNAPSHOT version, to the Central Portal snapshot repository,
+# https://central.sonatype.com/repository/maven-snapshots/. Snapshots can be overwritten and
+# expire after about 90 days; nothing reaches Maven Central.
 on:
-  push:
-    branches: [ chore/maven-central-publishing ]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
           version="$(grep -E '^VERSION_NAME=' gradle.properties | cut -d= -f2)"
           case "$version" in
             *-SNAPSHOT) echo "Publishing $version" ;;
-            *) echo "::error::VERSION_NAME=$version is not a -SNAPSHOT version; this workflow never publishes releases."; exit 1 ;;
+            *) echo "::error::VERSION_NAME=$version is not a -SNAPSHOT version; releases are published from tags (release.yml)."; exit 1 ;;
           esac
       - uses: gradle/actions/wrapper-validation@v4
       - uses: ./.github/actions/setup-java

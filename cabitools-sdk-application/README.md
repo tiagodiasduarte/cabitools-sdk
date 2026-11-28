@@ -10,8 +10,8 @@ An in-app tools screen for my own apps. It shows these sections, in this order:
 
 ## Integration
 
-Cabitools is on Maven Central. Use the SDK in debug and QA builds, and the no-op in production
-builds. The no-op has the same public API and does nothing, so your code compiles unchanged in
+Cabitools is published to Maven Central (first release: `0.1.0-alpha01`). Use the SDK in debug
+and QA builds, and the no-op in production builds. The no-op has the same public API and does nothing, so your code compiles unchanged in
 every build, and production never records traffic or ships the screen:
 
 ```kotlin
@@ -25,6 +25,17 @@ Only `mavenCentral()` is needed. Declare just these two artifacts: the layer mod
 (`cabitools-sdk-domain`, `-infrastructure`, `-presentation`) come in as their dependencies.
 For another build type that should include the SDK, such as a `qa` build, add the same line
 with that build type's configuration (`"qaImplementation"(...)`).
+
+To try unreleased changes, use a snapshot (`0.1.0-SNAPSHOT`) from the snapshot repository.
+Snapshots change without notice and expire after about 90 days; Gradle caches them for 24 hours,
+so build with `--refresh-dependencies` to pick up a new one:
+
+```kotlin
+// settings.gradle.kts, in dependencyResolutionManagement.repositories
+maven("https://central.sonatype.com/repository/maven-snapshots/") {
+    mavenContent { snapshotsOnly() }
+}
+```
 
 Inside this repository, the sample app uses the modules directly:
 
