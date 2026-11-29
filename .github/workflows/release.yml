@@ -47,6 +47,7 @@ jobs:
           ./.github/scripts/check-release-tag.sh "v$VERSION" "$GITHUB_SHA"
       - uses: gradle/actions/wrapper-validation@v4
       - uses: ./.github/actions/setup-java
+      - uses: ./.github/actions/robolectric-cache
       - uses: gradle/actions/setup-gradle@v4
       - name: Run the checks
         run: ./gradlew test :cabitools-sdk-application:koverVerify lint detekt checkNoOpApi --stacktrace
