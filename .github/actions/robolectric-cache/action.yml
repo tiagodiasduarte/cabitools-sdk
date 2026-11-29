@@ -1,0 +1,16 @@
+name: Robolectric cache
+description: >
+  Cache the Android jars Robolectric downloads from Maven Central when the tests start
+  (android-all-instrumented in ~/.m2). Without it every run downloads them, and Maven Central
+  rate limits shared CI runners, which fails the tests before they run.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@v4
+      with:
+        path: ~/.m2/repository/org/robolectric
+        # The jars depend on the Robolectric version, which lives in the version catalog. An older
+        # cache is restored on a miss, so only jars for new SDK levels are downloaded.
+        key: robolectric-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
+        restore-keys: robolectric-${{ runner.os }}-

@@ -31,6 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-java
+      - uses: ./.github/actions/robolectric-cache
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew test --stacktrace
       - run: ./gradlew :cabitools-sdk-application:koverHtmlReport :cabitools-sdk-application:koverVerify --stacktrace
