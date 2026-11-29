@@ -6,7 +6,8 @@ set -euo pipefail
 
 tag="$1"
 sha="$2"
-version="$(grep -E '^VERSION_NAME=' gradle.properties | cut -d= -f2)"
+# Read the version from the tagged commit, not the working tree, so the check holds wherever it runs.
+version="$(git show "$sha:gradle.properties" | grep -E '^VERSION_NAME=' | cut -d= -f2)"
 
 if [ "$tag" != "v$version" ]; then
   echo "::error::Tag $tag does not match VERSION_NAME=$version (expected v$version)."

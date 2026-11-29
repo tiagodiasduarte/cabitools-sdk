@@ -1,13 +1,18 @@
 name: 🚀 Release
 
-# Publishes the SDK to Maven Central when a version tag is pushed, for example:
-#   git tag v0.1.0-alpha01 && git push origin v0.1.0-alpha01
+# Publishes a release to Maven Central. Manual only: Actions → Release → Run workflow, on main,
+# typing the version. Published versions are permanent, so pushing a tag doesn't trigger this;
+# the workflow creates the v<version> tag itself after publishing.
 on:
-  push:
-    tags: [ 'v*' ]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release; must equal VERSION_NAME on main (for example 0.1.0-alpha02). Permanent."
+        required: true
+        type: string
 
 permissions:
-  contents: read
+  contents: write # to push the release tag
 
 concurrency:
   group: release
@@ -20,12 +25,26 @@ jobs:
     timeout-minutes: 30
     env:
       GRADLE_OPTS: "-Xmx4g -Dkotlin.daemon.jvm.options=-Xmx3g"
+      VERSION: ${{ inputs.version }}
     steps:
+      - name: Check it runs on main
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Releases run on main only (this run is on $GITHUB_REF)."
+          exit 1
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Check the tag matches VERSION_NAME and is on main
-        run: ./.github/scripts/check-release-tag.sh "$GITHUB_REF_NAME" "$GITHUB_SHA"
+      - name: Check the version matches VERSION_NAME, is not a snapshot and is not released
+        run: |
+          case "$VERSION" in
+            *-SNAPSHOT) echo "::error::$VERSION is a snapshot; use the Publish snapshot workflow."; exit 1 ;;
+          esac
+          if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then
+            echo "::error::Tag v$VERSION already exists; $VERSION was already released."
+            exit 1
+          fi
+          ./.github/scripts/check-release-tag.sh "v$VERSION" "$GITHUB_SHA"
       - uses: gradle/actions/wrapper-validation@v4
       - uses: ./.github/actions/setup-java
       - uses: gradle/actions/setup-gradle@v4
@@ -38,3 +57,7 @@ jobs:
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_KEY_PASSWORD }}
+      - name: Tag the release
+        run: |
+          git tag "v$VERSION" "$GITHUB_SHA"
+          git push origin "v$VERSION"
