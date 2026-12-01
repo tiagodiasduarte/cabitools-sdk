@@ -26,7 +26,8 @@ Only `mavenCentral()` is needed. Declare just these two artifacts: the layer mod
 For another build type that should include the SDK, such as a `qa` build, add the same line
 with that build type's configuration (`"qaImplementation"(...)`).
 
-To try unreleased changes, use a snapshot (`0.1.0-SNAPSHOT`) from the snapshot repository.
+To try unreleased changes, use a snapshot of `develop` (the next version with `-SNAPSHOT`, for
+example `0.1.0-alpha02-SNAPSHOT`) from the snapshot repository.
 Snapshots change without notice and expire after about 90 days; Gradle caches them for 24 hours,
 so build with `--refresh-dependencies` to pick up a new one:
 
