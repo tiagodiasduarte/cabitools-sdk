@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Cabitools">
+  <title>Cabitools</title>
+  <!-- Background tile -->
+  <rect width="256" height="256" rx="56" fill="#7A1F2B"/>
+
+  <!-- Open-end wrench sticking out of the pot -->
+  <g transform="rotate(-30 120 120)">
+    <rect x="110" y="60" width="20" height="80" rx="10" fill="#E8E2D6"/>
+    <circle cx="120" cy="50" r="26" fill="#E8E2D6"/>
+    <rect x="111" y="20" width="18" height="32" rx="4" fill="#7A1F2B"/>
+  </g>
+
+  <!-- Steam -->
+  <path d="M164 98c-9-10 9-18 0-30M190 98c-9-10 9-18 0-30" fill="none" stroke="#F3C9A1" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Pot rim -->
+  <rect x="44" y="112" width="168" height="20" rx="10" fill="#F3C9A1"/>
+  <!-- Handles -->
+  <rect x="26" y="140" width="34" height="16" rx="8" fill="#F3C9A1"/>
+  <rect x="196" y="140" width="34" height="16" rx="8" fill="#F3C9A1"/>
+  <!-- Pot body -->
+  <path d="M56 132h144v54a30 30 0 0 1-30 30H86a30 30 0 0 1-30-30Z" fill="#F7A440"/>
+  <!-- Body detail -->
+  <rect x="80" y="160" width="96" height="10" rx="5" fill="#7A1F2B" opacity="0.35"/>
+</svg>
