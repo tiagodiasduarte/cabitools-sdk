@@ -1,23 +1,42 @@
+<p align="center">
+  <img src="docs/images/cabitools-icon.svg" alt="Cabitools icon" width="128">
+</p>
+
 # Cabitools
 
 [![Maven Central](https://img.shields.io/maven-central/v/pt.tiagodiasduarte.cabitools/cabitools-sdk-application)](https://central.sonatype.com/artifact/pt.tiagodiasduarte.cabitools/cabitools-sdk-application)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-An in-app debug and QA tools screen for Android apps, built with Jetpack Compose. Named after
-*cabidela*: a bit of everything you need, in one pot.
+An in-app debug and QA tools screen for Android apps, built with Jetpack Compose.
 
 Add it to the debug and QA builds of an app, and open it from anywhere with
-`Cabitools.open(context)`. The screen shows:
+`Cabitools.open(context)`.
 
-- **Application**: version name, version code and app id.
+## Requirements
+
+- minSdk 24
+- compileSdk 36 or later in the host app (required by the AndroidX versions the SDK uses)
+- OkHttp 4.12 or later in the host app. OkHttp is a `compileOnly` dependency: the SDK uses
+  your app's OkHttp version and doesn't bring its own.
+
+## Features
+
+The screen shows these sections, in this order:
+
+- **Application**: version name, version code and app id of the host app.
 - **Device**: manufacturer and model, Android version and API level.
 - **Logs**: the HTTP calls made through the Cabitools OkHttp interceptor, with their request
   and response headers and bodies. Sensitive headers are redacted before they're saved.
 
-Production builds use a no-op artifact with the same API, so the app's code compiles unchanged
-and production never ships the screen or records traffic.
+And for production builds:
 
-## Quick start
+- **No-op artifact**: the same public API, doing nothing, so the app's code compiles unchanged
+  and production never ships the screen or records traffic.
+
+## Getting Started
+
+Cabitools is published to Maven Central. Use the SDK in debug and QA builds, and the no-op in
+production builds:
 
 ```kotlin
 dependencies {
@@ -26,77 +45,65 @@ dependencies {
 }
 ```
 
-```kotlin
-// Open the screen
-Cabitools.open(context)
+Open the screen from anywhere you have a `Context`:
 
-// Record HTTP calls
-val client = OkHttpClient.Builder()
-    .addInterceptor(Cabitools.httpInterceptor(context) { redactHeaders("X-Api-Key") })
+```kotlin
+val context = LocalContext.current
+Button(onClick = { Cabitools.open(context) }) {
+    Text("Open Cabitools")
+}
+```
+
+`Cabitools.open` works with an Activity or the Application context. The screen is an
+SDK-owned, non-exported Activity that is merged into the host manifest automatically. It
+needs no theme, DI framework or manifest entries from the host app.
+
+### HTTP logs
+
+Add the SDK interceptor to the OkHttp client your Retrofit instance uses. Every call through
+that client is recorded and shown under **Logs > Open Logs**:
+
+```kotlin
+private fun sampleClient(context: Context): OkHttpClient = OkHttpClient.Builder()
+    .addInterceptor(
+        Cabitools.httpInterceptor(context) {
+            retention = Retention.ONE_DAY
+            maxContentLength = MAX_STORED_BODY_BYTES
+            redactHeaders("X-Api-Key")
+            hideHeaders("X-Internal-Trace")
+        },
+    )
     .build()
 ```
 
-Requirements: minSdk 24, compileSdk 37.1 or later, and OkHttp 4.12 or later in the host app.
-The SDK is in alpha, so its API may still change between versions.
+All options are optional:
 
-See the [SDK README](cabitools-sdk-application/README.md) for the full integration guide:
-all HTTP logs options, snapshots, custom build types and how logs are stored.
+| Option                             | Default                        | Effect                                                                                                                                         |
+|------------------------------------|--------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
+| `retention`                        | `Retention.ONE_DAY`            | `ONE_HOUR`, `ONE_DAY` or `ONE_WEEK`. Older logs are deleted.                                                                                   |
+| `maxContentLength`                 | `250_000L`                     | Bytes stored per request and per response body. Longer bodies are stored truncated and marked; the real size is still shown. Must be positive. |
+| `redactHeaders(...)`               | none                           | Extra headers whose value is stored as `****`.                                                                                                 |
+| `hideHeaders(...)`                 | none                           | Headers that are not stored at all.                                                                                                            |
+| `redactDefaultHeaders`             | `true`                         | Stores `Authorization`, `Proxy-Authorization`, `Cookie` and `Set-Cookie` as `****`.                                                            |
 
-## Modules
+Header names match case-insensitively. Rules apply **before** a log is saved: the real values
+are sent to the server, but never stored. Changing the rules only affects new logs.
 
-| Module | What it holds |
-|---|---|
-| `cabitools-sdk-application` | The artifact host apps depend on: the public API (`Cabitools`, `HttpLogsConfig`, `Retention`), manual DI and the screen's Activity. |
-| `cabitools-sdk-application-no-op` | The same public API, doing nothing. For production builds. |
-| `cabitools-sdk-presentation` | Compose screens, ViewModels and Navigation 3. |
-| `cabitools-sdk-infrastructure` | Repository implementations, the HTTP logs interceptor and the Room store. |
-| `cabitools-sdk-domain` | Models, repository interfaces and use cases, in pure Kotlin. |
-| `app` | A sample host app that opens Cabitools and makes HTTP calls through the interceptor. Not published. |
+What to know:
 
-Host apps only declare the application module (or its no-op); the layer modules come in as its
-dependencies. The [SDK README](cabitools-sdk-application/README.md#architecture) explains how
-the layers depend on each other.
-
-## Building
-
-Requires JDK 21 (or 17+) and the Android SDK.
-
-```bash
-./gradlew assembleDebug          # build the sample app
-./gradlew installDebug           # install it on a device or emulator
-./gradlew test                   # unit tests, including Robolectric and Compose UI tests
-./gradlew connectedAndroidTest   # instrumented tests, needs a device
-./gradlew lint detekt            # static analysis
-./gradlew checkNoOpApi           # the SDK and its no-op must expose the same public API
-./gradlew :cabitools-sdk-application:koverVerify   # merged SDK coverage, 90% minimum
-./gradlew publishToMavenLocal    # publish the SDK to ~/.m2 to try it in another app
-```
-
-CI runs the build, unit tests with the coverage check, lint, detekt and `checkNoOpApi` on every
-pull request into `develop` and `main`, and on every push to `develop`.
-
-## Versions and releases
-
-- **Releases** are on [Maven Central](https://central.sonatype.com/namespace/pt.tiagodiasduarte.cabitools)
-  as `pt.tiagodiasduarte.cabitools:<module>:<version>`. They're pre-releases (`0.1.0-alpha01`,
-  `-alpha02`, …) until the API is stable, and only happen through the manual **Release**
-  workflow on `main`.
-- **Snapshots** of `develop` (the next version with `-SNAPSHOT`, see `VERSION_NAME` in
-  `gradle.properties`) are published on demand with the manual **Publish snapshot** workflow, to
-  `https://central.sonatype.com/repository/maven-snapshots/`. That repository can't be browsed;
-  Gradle resolves the files from its `maven-metadata.xml`.
-
-## Contributing
-
-`develop` is the integration branch and `main` holds released code. Work on a branch named
-`<type>/<short-description>` (`feature/`, `fix/`, `chore/`, `refactor/`, `docs/`, `test/`) and
-open a pull request into `develop` with a [Conventional Commits](https://www.conventionalcommits.org/)
-title, such as `feat(sdk): add a build info section`. Pull requests into `develop` are squash
-merged. `develop` reaches `main` through a merge commit.
-
-Planned changes are written up with [OpenSpec](https://github.com/Fission-AI/OpenSpec) in
-`openspec/`.
+- At most **500** logs are kept, newest first. The oldest are deleted when there are more,
+  and logs older than the retention period are deleted and hidden.
+- The interceptor never changes the call: the app gets the same status, headers and full body.
+- A call is logged when its response body is fully read or closed. Retrofit always closes
+  bodies; if you use OkHttp directly, close every `Response`, as OkHttp requires.
+- Binary bodies (images, protobuf...) are recorded by size only. Bodies the app asked to receive
+  compressed (its own `Accept-Encoding`) are not stored as text.
+- Logs are stored on the device, in the SDK database `cabitools_http_logs.db`. Anything you
+  don't redact or hide (request and response bodies included) is readable on that device and
+  in shared logs. Keep `cabitools-sdk-application` out of production builds.
+- One database serves the whole process. If you create several interceptors with different
+  options, the retention of the most recently created one applies.
 
 ## License
 
-[MIT](LICENSE) © 2026 Tiago Duarte
+Cabitools is distributed under the terms of the MIT [License](./LICENSE). See the license for more information.
