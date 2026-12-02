@@ -15,9 +15,7 @@ plugins {
 android {
     namespace = "pt.tiagodiasduarte.cabitools.sdk"
     compileSdk {
-        version = release(37) {
-            minorApiLevel = 1
-        }
+        version = release(36)
     }
     resourcePrefix = "cabitools_"
 
