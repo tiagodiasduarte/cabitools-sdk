@@ -115,7 +115,7 @@ What to know:
 
 - minSdk 24
 - OkHttp 4.12 or later in the host app (the SDK uses your app's OkHttp; it is not a dependency of the artifacts)
-- compileSdk 37.1 or later in the host app (required by the AndroidX versions the SDK uses)
+- compileSdk 36 or later in the host app (required by the AndroidX versions the SDK uses)
 
 ## Architecture
 

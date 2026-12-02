@@ -48,7 +48,7 @@ The SDK is published to Maven Central as `pt.tiagodiasduarte.cabitools:<module>:
 
 - AGP 9.x with its built-in Kotlin support: there is no separate `org.jetbrains.kotlin.android` plugin. Don't add one unless the AGP version requires it. The Kotlin Compose compiler plugin (`libs.plugins.kotlin.compose`) is pinned to the Kotlin version AGP bundles (check with `./gradlew buildEnvironment`).
 - Dependencies and plugins are declared in the version catalog `gradle/libs.versions.toml`; reference them as `libs.*` and don't hardcode coordinates in build scripts.
-- `compileSdk` 37 (minor API level 1, required by current AndroidX/Compose), `targetSdk` 36, `minSdk` 24, Java 11 source/target, in both modules.
+- `compileSdk` 36, `targetSdk` 36, `minSdk` 24, Java 11 source/target, in every module. Host apps only need compileSdk 36, so the Compose BOM (`2026.06.01`), `androidx.core` (1.18.0) and Lifecycle (2.10.0) are held at the newest versions that allow it; newer ones require compileSdk 37 (check `minCompileSdk` in the AAR metadata before bumping).
 - Configuration cache is enabled (`gradle.properties`), so build logic must be configuration-cache compatible.
 - `settings.gradle.kts` uses `FAIL_ON_PROJECT_REPOS`: add repositories there, not in module build files.
 - R8 keep rules go in `<module>/src/main/keepRules/` (AGP merges every file in that directory), not in a `proguard-rules.pro`. Release optimization is currently disabled (`optimization { enable = false }`).
