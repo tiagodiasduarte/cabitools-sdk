@@ -1,10 +1,12 @@
 package pt.tiagodiasduarte.cabitools.sdk.presentation.mapper
 
 import pt.tiagodiasduarte.cabitools.sdk.domain.app.model.AppInfo
+import pt.tiagodiasduarte.cabitools.sdk.domain.common.Result
 import pt.tiagodiasduarte.cabitools.sdk.domain.device.model.DeviceDetails
 import pt.tiagodiasduarte.cabitools.sdk.presentation.R
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.CabitoolsRoute
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.InfoRowUi
+import pt.tiagodiasduarte.cabitools.sdk.presentation.model.MessageRowUi
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.NavigationRowUi
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.SectionUi
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.UiText
@@ -28,6 +30,25 @@ internal fun DeviceDetails.toSection() = SectionUi(
         InfoRowUi(R.string.cabitools_label_model, UiText.Plain(model)),
         InfoRowUi(R.string.cabitools_label_android_version, UiText.Plain(androidVersion)),
     ),
+)
+
+/** The Application section, or the section with a "couldn't read" row when the info failed. */
+@JvmName("appInfoResultToSection")
+internal fun Result<AppInfo>.toSection(): SectionUi = when (this) {
+    is Result.Success -> data.toSection()
+    is Result.Failure -> unavailableSection(R.string.cabitools_section_application)
+}
+
+/** The Device section, or the section with a "couldn't read" row when the info failed. */
+@JvmName("deviceDetailsResultToSection")
+internal fun Result<DeviceDetails>.toSection(): SectionUi = when (this) {
+    is Result.Success -> data.toSection()
+    is Result.Failure -> unavailableSection(R.string.cabitools_section_device)
+}
+
+private fun unavailableSection(titleRes: Int) = SectionUi(
+    titleRes = titleRes,
+    rows = listOf(MessageRowUi(R.string.cabitools_section_unavailable)),
 )
 
 internal fun logsSection() = SectionUi(

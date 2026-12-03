@@ -28,10 +28,17 @@ class LogsScreenTest {
     private val opened = mutableListOf<Long>()
     private var clears = 0
     private var backs = 0
+    private var clearFailuresShown = 0
 
     private fun setContent(state: () -> LogsUiState) = composeRule.setContent {
         CabitoolsTheme(dynamicColor = false) {
-            LogsScreen(state(), onBack = { backs++ }, onClear = { clears++ }, onOpen = { opened += it })
+            LogsScreen(
+                state(),
+                onBack = { backs++ },
+                onClear = { clears++ },
+                onOpen = { opened += it },
+                onClearFailedShown = { clearFailuresShown++ },
+            )
         }
     }
 
@@ -139,5 +146,32 @@ class LogsScreenTest {
 
     private companion object {
         val success = LogItemUi(1, "POST", "https://api.example.com/orders", "14:31:55", "340 ms", "356 B", "201")
+    }
+
+    @Test
+    fun `given the logs could not be read when the list is shown then it says so instead of the empty message`() {
+        // Given
+        val state = LogsUiState(loaded = true, loadFailed = true)
+
+        // When
+        setContent { state }
+
+        // Then
+        composeRule.onNodeWithText("Couldn't load the logs").assertIsDisplayed()
+        composeRule.onNodeWithText("No HTTP calls recorded yet").assertDoesNotExist()
+    }
+
+    @Test
+    fun `given clearing failed when the list is shown then a message says so and is reported as shown`() {
+        // Given
+        val state = LogsUiState(loaded = true, items = listOf(success), clearFailed = true)
+
+        // When
+        setContent { state }
+
+        // Then
+        composeRule.onNodeWithText("Couldn't clear the logs").assertIsDisplayed()
+        composeRule.waitUntil(timeoutMillis = 10_000) { clearFailuresShown == 1 }
+        composeRule.onNodeWithText(success.url).assertIsDisplayed()
     }
 }

@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import pt.tiagodiasduarte.cabitools.sdk.domain.common.Result
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpHeader
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.repository.IHttpLogsRepository
 import pt.tiagodiasduarte.cabitools.sdk.presentation.mapper.toUi
@@ -41,8 +42,10 @@ internal data class LogDetailUi(
 
 internal data class LogDetailUiState(
     val loaded: Boolean = false,
-    /** Null once loaded means the log no longer exists (cleared or expired). */
+    /** Null once loaded means the log no longer exists (cleared or expired), unless [loadFailed]. */
     val detail: LogDetailUi? = null,
+    /** The log couldn't be read. */
+    val loadFailed: Boolean = false,
 )
 
 internal class LogDetailViewModel(
@@ -56,7 +59,10 @@ internal class LogDetailViewModel(
 
     init {
         viewModelScope.launch {
-            _uiState.value = LogDetailUiState(loaded = true, detail = repository.getLog(id)?.toUi(format))
+            _uiState.value = when (val log = repository.getLog(id)) {
+                is Result.Success -> LogDetailUiState(loaded = true, detail = log.data?.toUi(format))
+                is Result.Failure -> LogDetailUiState(loaded = true, loadFailed = true)
+            }
         }
     }
 

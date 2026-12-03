@@ -1,5 +1,6 @@
 package pt.tiagodiasduarte.cabitools.sdk.presentation.logs
 
+import java.util.TimeZone
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
@@ -11,10 +12,10 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpLogItem
-import java.util.TimeZone
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class LogsViewModelTest {
@@ -112,6 +113,57 @@ class LogsViewModelTest {
         assertEquals(1, repository.clears)
         assertEquals(emptyList<LogItemUi>(), viewModel.uiState.value.items)
     }
+
+    @Test
+    fun `given the logs cannot be read when the list loads then it is loaded with the load failure`() =
+        runTest(dispatcher) {
+            // Given
+            val repository = FakeHttpLogsRepository(loadError = FakeHttpLogsRepository.localError)
+
+            // When
+            val state = LogsViewModel(repository, format).uiState.first { it.loaded }
+
+            // Then
+            assertEquals(LogsUiState(loaded = true, loadFailed = true), state)
+        }
+
+    @Test
+    fun `given clearing fails when the user clears the logs then the failure is flagged and the list is kept`() =
+        runTest(dispatcher) {
+            // Given
+            val repository = FakeHttpLogsRepository(
+                listOf(success(id = 1)),
+                clearError = FakeHttpLogsRepository.localError,
+            )
+            val viewModel = LogsViewModel(repository, format)
+            backgroundScope.launch { viewModel.uiState.collect {} }
+
+            // When
+            viewModel.clear()
+
+            // Then
+            assertTrue(viewModel.uiState.value.clearFailed)
+            assertEquals(listOf(1L), viewModel.uiState.value.items.map { it.id })
+        }
+
+    @Test
+    fun `given a clear failure was flagged when its message is shown then the flag is reset`() = runTest(dispatcher) {
+        // Given
+        val repository = FakeHttpLogsRepository(
+            listOf(success(id = 1)),
+            clearError = FakeHttpLogsRepository.localError,
+        )
+        val viewModel = LogsViewModel(repository, format)
+        backgroundScope.launch { viewModel.uiState.collect {} }
+        viewModel.clear()
+
+        // When
+        viewModel.onClearFailedShown()
+
+        // Then
+        assertFalse(viewModel.uiState.value.clearFailed)
+    }
+
 
     private fun success(id: Long) = HttpLogItem(
         id = id,

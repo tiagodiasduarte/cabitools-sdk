@@ -56,6 +56,7 @@ public fun CabitoolsNavHost(dependencies: PresentationDependencies) {
                     onBack = { backStack.removeAt(backStack.lastIndex) },
                     onClear = viewModel::clear,
                     onOpen = { id -> backStack.add(CabitoolsRoute.LogDetail(id)) },
+                    onClearFailedShown = viewModel::onClearFailedShown,
                 )
             }
             entry<CabitoolsRoute.LogDetail> { route ->

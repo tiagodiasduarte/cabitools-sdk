@@ -12,15 +12,18 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-import pt.tiagodiasduarte.cabitools.sdk.presentation.R
 import pt.tiagodiasduarte.cabitools.sdk.domain.app.model.AppInfo
-import pt.tiagodiasduarte.cabitools.sdk.domain.device.model.DeviceInfo
 import pt.tiagodiasduarte.cabitools.sdk.domain.app.repository.IAppInfoRepository
-import pt.tiagodiasduarte.cabitools.sdk.domain.device.repository.IDeviceInfoRepository
 import pt.tiagodiasduarte.cabitools.sdk.domain.app.usecase.GetAppInfoUseCase
+import pt.tiagodiasduarte.cabitools.sdk.domain.common.DataError
+import pt.tiagodiasduarte.cabitools.sdk.domain.common.Result
+import pt.tiagodiasduarte.cabitools.sdk.domain.device.model.DeviceInfo
+import pt.tiagodiasduarte.cabitools.sdk.domain.device.repository.IDeviceInfoRepository
 import pt.tiagodiasduarte.cabitools.sdk.domain.device.usecase.GetDeviceInfoUseCase
+import pt.tiagodiasduarte.cabitools.sdk.presentation.R
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.CabitoolsRoute
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.InfoRowUi
+import pt.tiagodiasduarte.cabitools.sdk.presentation.model.MessageRowUi
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.NavigationRowUi
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.UiText
 
@@ -38,7 +41,9 @@ class SettingsViewModelTest {
     private fun viewModel(
         app: AppInfo = AppInfo("com.example.host", "2.3.0", 230L),
         device: DeviceInfo = DeviceInfo("samsung", "SM-S918B", "15", 35),
-    ) = SettingsViewModel(
+    ) = viewModel(Result.Success(app), Result.Success(device))
+
+    private fun viewModel(app: Result<AppInfo>, device: Result<DeviceInfo>) = SettingsViewModel(
         getAppInfo = GetAppInfoUseCase(object : IAppInfoRepository {
             override fun getAppInfo() = app
         }),
@@ -47,6 +52,8 @@ class SettingsViewModelTest {
         }),
         dispatcher = dispatcher,
     )
+
+    private val failure = Result.Failure(DataError.System(IllegalStateException("unavailable")))
 
     @Test
     fun `given loading has not run when the view model is created then it has no sections`() {
@@ -162,5 +169,40 @@ class SettingsViewModelTest {
                 ),
                 vm.uiState.value.sections[1].rows,
             )
+        }
+
+    @Test
+    fun `given failed app info when loading finishes then the application section shows the unavailable row`() =
+        runTest(dispatcher) {
+            // Given
+            val device = Result.Success(DeviceInfo("samsung", "SM-S918B", "15", 35))
+
+            // When
+            val vm = viewModel(app = failure, device = device).also { advanceUntilIdle() }
+
+            // Then
+            val sections = vm.uiState.value.sections
+            assertEquals(R.string.cabitools_section_application, sections[0].titleRes)
+            assertEquals(listOf(MessageRowUi(R.string.cabitools_section_unavailable)), sections[0].rows)
+            assertEquals(R.string.cabitools_section_device, sections[1].titleRes)
+            assertTrue(sections[1].rows.all { it is InfoRowUi })
+            assertEquals(R.string.cabitools_section_logs, sections[2].titleRes)
+        }
+
+    @Test
+    fun `given failed device info when loading finishes then the device section shows the unavailable row`() =
+        runTest(dispatcher) {
+            // Given
+            val app = Result.Success(AppInfo("com.example.host", "2.3.0", 230L))
+
+            // When
+            val vm = viewModel(app = app, device = failure).also { advanceUntilIdle() }
+
+            // Then
+            val sections = vm.uiState.value.sections
+            assertTrue(sections[0].rows.all { it is InfoRowUi })
+            assertEquals(R.string.cabitools_section_device, sections[1].titleRes)
+            assertEquals(listOf(MessageRowUi(R.string.cabitools_section_unavailable)), sections[1].rows)
+            assertEquals(R.string.cabitools_section_logs, sections[2].titleRes)
         }
 }

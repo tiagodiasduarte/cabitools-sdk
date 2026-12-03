@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import pt.tiagodiasduarte.cabitools.sdk.presentation.R
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.CabitoolsRoute
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.InfoRowUi
+import pt.tiagodiasduarte.cabitools.sdk.presentation.model.MessageRowUi
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.NavigationRowUi
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.SectionUi
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.SettingsUiState
@@ -57,6 +58,7 @@ internal fun SettingsScreen(
                     when (row) {
                         is InfoRowUi -> InfoRow(row)
                         is NavigationRowUi -> NavigationRow(row, onNavigate)
+                        is MessageRowUi -> MessageRow(row)
                     }
                 }
             }
@@ -90,6 +92,15 @@ private fun NavigationRow(row: NavigationRowUi, onNavigate: (CabitoolsRoute) -> 
         headlineContent = { Text(stringResource(row.labelRes)) },
         trailingContent = { Icon(painterResource(R.drawable.cabitools_ic_chevron_right), contentDescription = null) },
         modifier = Modifier.clickable { onNavigate(row.destination) },
+    )
+}
+
+@Composable
+private fun MessageRow(row: MessageRowUi) {
+    ListItem(
+        headlineContent = {
+            Text(stringResource(row.labelRes), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        },
     )
 }
 

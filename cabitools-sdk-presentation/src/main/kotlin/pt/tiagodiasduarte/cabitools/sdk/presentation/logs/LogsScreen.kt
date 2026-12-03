@@ -15,9 +15,13 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -40,9 +44,19 @@ internal fun LogsScreen(
     onClear: () -> Unit,
     onOpen: (id: Long) -> Unit,
     modifier: Modifier = Modifier,
+    onClearFailedShown: () -> Unit = {},
 ) {
+    val snackbarHostState = remember { SnackbarHostState() }
+    val clearFailedMessage = stringResource(R.string.cabitools_logs_clear_failed)
+    LaunchedEffect(uiState.clearFailed) {
+        if (uiState.clearFailed) {
+            snackbarHostState.showSnackbar(clearFailedMessage)
+            onClearFailedShown()
+        }
+    }
     Scaffold(
         modifier = modifier,
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.cabitools_logs_title)) },
@@ -53,10 +67,15 @@ internal fun LogsScreen(
             )
         },
     ) { innerPadding ->
-        if (uiState.loaded && uiState.items.isEmpty()) {
+        val message = when {
+            uiState.loadFailed -> R.string.cabitools_logs_load_failed
+            uiState.loaded && uiState.items.isEmpty() -> R.string.cabitools_logs_empty
+            else -> null
+        }
+        if (message != null) {
             Box(Modifier.fillMaxSize().padding(innerPadding), contentAlignment = Alignment.Center) {
                 Text(
-                    text = stringResource(R.string.cabitools_logs_empty),
+                    text = stringResource(message),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

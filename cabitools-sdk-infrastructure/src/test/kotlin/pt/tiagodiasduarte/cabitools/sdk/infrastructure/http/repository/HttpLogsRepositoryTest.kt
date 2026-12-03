@@ -10,15 +10,18 @@ import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import pt.tiagodiasduarte.cabitools.sdk.infrastructure.http.local.HttpLogEntity
-import pt.tiagodiasduarte.cabitools.sdk.infrastructure.http.local.HttpLogsDatabase
-import pt.tiagodiasduarte.cabitools.sdk.infrastructure.http.local.HttpLogsStore
+import pt.tiagodiasduarte.cabitools.sdk.domain.common.DataError
+import pt.tiagodiasduarte.cabitools.sdk.domain.common.Result
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpHeader
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpLogDetail
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpLogItem
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpMessage
+import pt.tiagodiasduarte.cabitools.sdk.infrastructure.http.local.HttpLogEntity
+import pt.tiagodiasduarte.cabitools.sdk.infrastructure.http.local.HttpLogsDatabase
+import pt.tiagodiasduarte.cabitools.sdk.infrastructure.http.local.HttpLogsStore
 
 @RunWith(AndroidJUnit4::class)
 class HttpLogsRepositoryTest {
@@ -40,7 +43,7 @@ class HttpLogsRepositoryTest {
         store.saveAsync(entity, "{\"q\":1}", "{\"ok\":true}").join()
 
         // When
-        val items = repository.observeLogs().first()
+        val items = repository.observeLogs().first().data()
 
         // Then
         assertEquals(
@@ -54,10 +57,10 @@ class HttpLogsRepositoryTest {
         testScope.runTest {
             // Given
             store.saveAsync(entity, "{\"q\":1}", "{\"ok\":true}").join()
-            val id = repository.observeLogs().first().single().id
+            val id = repository.observeLogs().first().data().single().id
 
             // When
-            val detail = repository.getLog(id)
+            val detail = repository.getLog(id).data()
 
             // Then
             assertEquals(
@@ -78,15 +81,60 @@ class HttpLogsRepositoryTest {
         testScope.runTest {
             // Given
             store.saveAsync(entity, null, null).join()
-            val id = repository.observeLogs().first().single().id
+            val id = repository.observeLogs().first().data().single().id
 
             // When
-            repository.clearLogs()
+            val result = repository.clearLogs()
 
             // Then
-            assertEquals(emptyList<HttpLogItem>(), repository.observeLogs().first())
-            assertNull(repository.getLog(id))
+            assertEquals(Result.Success(Unit), result)
+            assertEquals(emptyList<HttpLogItem>(), repository.observeLogs().first().data())
+            assertNull(repository.getLog(id).data())
         }
+
+    @Test
+    fun `given missing logs tables when the list is observed then it emits a local failure`() = testScope.runTest {
+        // Given
+        dropTables()
+
+        // When
+        val result = repository.observeLogs().first()
+
+        // Then
+        assertTrue((result as Result.Failure).error is DataError.Local)
+    }
+
+    @Test
+    fun `given missing logs tables when a detail is read then it returns a local failure`() = testScope.runTest {
+        // Given
+        dropTables()
+
+        // When
+        val result = repository.getLog(1L)
+
+        // Then
+        assertTrue((result as Result.Failure).error is DataError.Local)
+    }
+
+    @Test
+    fun `given missing logs tables when the logs are cleared then it returns a local failure`() = testScope.runTest {
+        // Given
+        dropTables()
+
+        // When
+        val result = repository.clearLogs()
+
+        // Then
+        assertTrue((result as Result.Failure).error is DataError.Local)
+    }
+
+    /** A real database failure: every query on these tables then throws "no such table". */
+    private fun dropTables() = with(db.openHelper.writableDatabase) {
+        execSQL("DROP TABLE http_log_bodies")
+        execSQL("DROP TABLE http_logs")
+    }
+
+    private fun <T> Result<T>.data(): T = (this as Result.Success).data
 
     private companion object {
         const val NOW = 1_000_000L

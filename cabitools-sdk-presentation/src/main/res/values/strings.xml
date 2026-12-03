@@ -15,6 +15,8 @@
     <string name="cabitools_logs_title">HTTP logs</string>
     <string name="cabitools_logs_empty">No HTTP calls recorded yet</string>
     <string name="cabitools_logs_clear">Clear logs</string>
+    <string name="cabitools_logs_load_failed">Couldn\'t load the logs</string>
+    <string name="cabitools_logs_clear_failed">Couldn\'t clear the logs</string>
     <string name="cabitools_logs_error">Error</string>
     <string name="cabitools_back">Back</string>
 
@@ -41,6 +43,8 @@
     <string name="cabitools_detail_copy_body">Copy body</string>
     <string name="cabitools_detail_share">Share log</string>
     <string name="cabitools_detail_not_found">This log is no longer available.</string>
+    <string name="cabitools_detail_load_failed">Couldn\'t load this log.</string>
 
     <string name="cabitools_value_unknown">Unknown</string>
+    <string name="cabitools_section_unavailable">Couldn\'t read this information</string>
 </resources>
