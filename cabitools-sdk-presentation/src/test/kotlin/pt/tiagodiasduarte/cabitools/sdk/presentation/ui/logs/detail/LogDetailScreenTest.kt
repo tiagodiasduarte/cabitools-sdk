@@ -1,4 +1,4 @@
-package pt.tiagodiasduarte.cabitools.sdk.presentation.logs
+package pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.detail
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
@@ -31,7 +31,11 @@ class LogDetailScreenTest {
 
     private fun setContent(state: LogDetailUiState) = composeRule.setContent {
         CabitoolsTheme(dynamicColor = false) {
-            LogDetailScreen(state, onBack = { backs++ }, onCopy = { copied += it }, onShare = { shared += it })
+            LogDetailScreen(
+                state,
+                onBack = { backs++ },
+                onCopy = { copied += it },
+                onShare = { shared += it })
         }
     }
 

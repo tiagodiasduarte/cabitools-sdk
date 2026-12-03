@@ -1,6 +1,7 @@
-package pt.tiagodiasduarte.cabitools.sdk.presentation.model
+package pt.tiagodiasduarte.cabitools.sdk.presentation.common
 
 import androidx.annotation.StringRes
+import pt.tiagodiasduarte.cabitools.sdk.presentation.navigation.CabitoolsRoute
 
 internal data class SettingsUiState(
     val sections: List<SectionUi> = emptyList(),

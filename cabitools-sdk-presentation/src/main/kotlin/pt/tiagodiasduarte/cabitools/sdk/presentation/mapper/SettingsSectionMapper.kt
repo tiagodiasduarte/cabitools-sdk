@@ -4,12 +4,12 @@ import pt.tiagodiasduarte.cabitools.sdk.domain.app.model.AppInfo
 import pt.tiagodiasduarte.cabitools.sdk.domain.common.Result
 import pt.tiagodiasduarte.cabitools.sdk.domain.device.model.DeviceDetails
 import pt.tiagodiasduarte.cabitools.sdk.presentation.R
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.CabitoolsRoute
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.InfoRowUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.MessageRowUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.NavigationRowUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.SectionUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.UiText
+import pt.tiagodiasduarte.cabitools.sdk.presentation.common.InfoRowUi
+import pt.tiagodiasduarte.cabitools.sdk.presentation.common.MessageRowUi
+import pt.tiagodiasduarte.cabitools.sdk.presentation.common.NavigationRowUi
+import pt.tiagodiasduarte.cabitools.sdk.presentation.common.SectionUi
+import pt.tiagodiasduarte.cabitools.sdk.presentation.common.UiText
+import pt.tiagodiasduarte.cabitools.sdk.presentation.navigation.CabitoolsRoute
 
 /** Maps the app and device info to the settings screen's sections. */
 internal fun AppInfo.toSection() = SectionUi(

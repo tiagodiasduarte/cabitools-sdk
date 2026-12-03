@@ -29,7 +29,7 @@ Dependency rules: domain ← infrastructure, domain ← presentation, and applic
 ./gradlew publishToMavenLocal           # publish the five SDK artifacts to ~/.m2, unsigned, to test them in an app
 
 # single test class / method
-./gradlew :cabitools-sdk-presentation:testDebugUnitTest --tests "pt.tiagodiasduarte.cabitools.sdk.presentation.SettingsViewModelTest"
+./gradlew :cabitools-sdk-presentation:testDebugUnitTest --tests "pt.tiagodiasduarte.cabitools.sdk.presentation.common.SettingsViewModelTest"
 ./gradlew :cabitools-sdk-domain:test --tests "pt.tiagodiasduarte.cabitools.sdk.domain.device.usecase.GetDeviceInfoUseCaseTest"
 ./gradlew :cabitools-sdk-application:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=pt.tiagodiasduarte.cabitools.sdk.CabitoolsTest
 ```

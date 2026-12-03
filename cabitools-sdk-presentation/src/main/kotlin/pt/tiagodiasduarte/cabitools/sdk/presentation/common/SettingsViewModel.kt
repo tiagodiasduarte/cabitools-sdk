@@ -1,4 +1,4 @@
-package pt.tiagodiasduarte.cabitools.sdk.presentation
+package pt.tiagodiasduarte.cabitools.sdk.presentation.common
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -16,7 +16,6 @@ import pt.tiagodiasduarte.cabitools.sdk.domain.app.usecase.GetAppInfoUseCase
 import pt.tiagodiasduarte.cabitools.sdk.domain.device.usecase.GetDeviceInfoUseCase
 import pt.tiagodiasduarte.cabitools.sdk.presentation.mapper.logsSection
 import pt.tiagodiasduarte.cabitools.sdk.presentation.mapper.toSection
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.SettingsUiState
 
 internal class SettingsViewModel(
     private val getAppInfo: GetAppInfoUseCase,

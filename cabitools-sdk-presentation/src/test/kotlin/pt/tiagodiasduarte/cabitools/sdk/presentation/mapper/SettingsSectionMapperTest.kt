@@ -7,8 +7,8 @@ import pt.tiagodiasduarte.cabitools.sdk.domain.common.DataError
 import pt.tiagodiasduarte.cabitools.sdk.domain.common.Result
 import pt.tiagodiasduarte.cabitools.sdk.domain.device.model.DeviceDetails
 import pt.tiagodiasduarte.cabitools.sdk.presentation.R
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.MessageRowUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.SectionUi
+import pt.tiagodiasduarte.cabitools.sdk.presentation.common.MessageRowUi
+import pt.tiagodiasduarte.cabitools.sdk.presentation.common.SectionUi
 
 class SettingsSectionMapperTest {
 

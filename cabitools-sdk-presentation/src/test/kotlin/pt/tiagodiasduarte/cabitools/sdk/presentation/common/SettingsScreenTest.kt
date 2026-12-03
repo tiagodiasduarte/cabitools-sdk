@@ -1,4 +1,4 @@
-package pt.tiagodiasduarte.cabitools.sdk.presentation
+package pt.tiagodiasduarte.cabitools.sdk.presentation.common
 
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
@@ -16,13 +16,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import pt.tiagodiasduarte.cabitools.sdk.presentation.R
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.CabitoolsRoute
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.InfoRowUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.MessageRowUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.NavigationRowUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.SectionUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.SettingsUiState
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.UiText
+import pt.tiagodiasduarte.cabitools.sdk.presentation.navigation.CabitoolsRoute
 import pt.tiagodiasduarte.cabitools.sdk.presentation.theme.CabitoolsTheme
 
 // Phone-sized screen, so every row of the default state fits without scrolling.

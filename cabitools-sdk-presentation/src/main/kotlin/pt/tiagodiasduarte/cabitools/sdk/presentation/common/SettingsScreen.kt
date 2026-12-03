@@ -1,4 +1,4 @@
-package pt.tiagodiasduarte.cabitools.sdk.presentation
+package pt.tiagodiasduarte.cabitools.sdk.presentation.common
 
 import android.content.res.Configuration
 import androidx.compose.foundation.clickable
@@ -23,13 +23,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import pt.tiagodiasduarte.cabitools.sdk.presentation.R
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.CabitoolsRoute
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.InfoRowUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.MessageRowUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.NavigationRowUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.SectionUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.SettingsUiState
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.UiText
+import pt.tiagodiasduarte.cabitools.sdk.presentation.navigation.CabitoolsRoute
 import pt.tiagodiasduarte.cabitools.sdk.presentation.theme.CabitoolsTheme
 
 internal const val SETTINGS_LIST_TAG = "cabitools_list"

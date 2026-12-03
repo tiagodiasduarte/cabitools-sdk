@@ -1,4 +1,4 @@
-package pt.tiagodiasduarte.cabitools.sdk.presentation.logs
+package pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.detail
 
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
@@ -14,6 +14,7 @@ import pt.tiagodiasduarte.cabitools.sdk.domain.common.Result
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpHeader
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.repository.IHttpLogsRepository
 import pt.tiagodiasduarte.cabitools.sdk.presentation.mapper.toUi
+import pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.LogFormat
 
 /** A label and its value on the Overview tab. */
 internal data class OverviewRowUi(@StringRes val labelRes: Int, val value: String)
