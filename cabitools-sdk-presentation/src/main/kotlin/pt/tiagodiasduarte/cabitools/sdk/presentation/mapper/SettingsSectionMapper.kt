@@ -1,7 +1,7 @@
 package pt.tiagodiasduarte.cabitools.sdk.presentation.mapper
 
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.AppInfo
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.DeviceDetails
+import pt.tiagodiasduarte.cabitools.sdk.domain.app.model.AppInfo
+import pt.tiagodiasduarte.cabitools.sdk.domain.device.model.DeviceDetails
 import pt.tiagodiasduarte.cabitools.sdk.presentation.R
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.CabitoolsRoute
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.InfoRowUi

@@ -33,7 +33,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import pt.tiagodiasduarte.cabitools.sdk.presentation.R
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpHeader
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpHeader
 import pt.tiagodiasduarte.cabitools.sdk.presentation.theme.CabitoolsTheme
 
 internal const val LOG_DETAIL_CONTENT_TAG = "cabitools_log_detail_content"

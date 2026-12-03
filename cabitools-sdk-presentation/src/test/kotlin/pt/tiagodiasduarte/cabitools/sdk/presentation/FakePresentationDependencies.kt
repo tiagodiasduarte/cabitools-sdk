@@ -1,12 +1,12 @@
 package pt.tiagodiasduarte.cabitools.sdk.presentation
 
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.AppInfo
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.DeviceInfo
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IAppInfoRepository
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IDeviceInfoRepository
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IHttpLogsRepository
-import pt.tiagodiasduarte.cabitools.sdk.domain.usecase.GetAppInfoUseCase
-import pt.tiagodiasduarte.cabitools.sdk.domain.usecase.GetDeviceInfoUseCase
+import pt.tiagodiasduarte.cabitools.sdk.domain.app.model.AppInfo
+import pt.tiagodiasduarte.cabitools.sdk.domain.device.model.DeviceInfo
+import pt.tiagodiasduarte.cabitools.sdk.domain.app.repository.IAppInfoRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.device.repository.IDeviceInfoRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.repository.IHttpLogsRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.app.usecase.GetAppInfoUseCase
+import pt.tiagodiasduarte.cabitools.sdk.domain.device.usecase.GetDeviceInfoUseCase
 import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.FakeHttpLogsRepository
 
 /** Screens' dependencies backed by fixed values, for tests that render the whole navigation. */

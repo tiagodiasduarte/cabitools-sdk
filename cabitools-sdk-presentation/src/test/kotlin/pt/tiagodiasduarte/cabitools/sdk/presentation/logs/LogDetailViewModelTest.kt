@@ -14,9 +14,9 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import pt.tiagodiasduarte.cabitools.sdk.presentation.R
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpHeader
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpLogDetail
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpMessage
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpHeader
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpLogDetail
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpMessage
 import java.util.TimeZone
 
 @OptIn(ExperimentalCoroutinesApi::class)

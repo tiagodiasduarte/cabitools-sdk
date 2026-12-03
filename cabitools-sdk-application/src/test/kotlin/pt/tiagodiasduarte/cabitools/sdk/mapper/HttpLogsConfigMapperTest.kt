@@ -3,7 +3,7 @@ package pt.tiagodiasduarte.cabitools.sdk.mapper
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import pt.tiagodiasduarte.cabitools.sdk.HttpLogsConfig
-import pt.tiagodiasduarte.cabitools.sdk.infrastructure.http.HeaderRules
+import pt.tiagodiasduarte.cabitools.sdk.infrastructure.http.interceptor.HeaderRules
 
 class HttpLogsConfigMapperTest {
 

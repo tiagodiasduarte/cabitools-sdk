@@ -2,9 +2,9 @@ package pt.tiagodiasduarte.cabitools.sdk.presentation.logs
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpLogDetail
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpLogItem
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IHttpLogsRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpLogDetail
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpLogItem
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.repository.IHttpLogsRepository
 
 internal class FakeHttpLogsRepository(
     items: List<HttpLogItem> = emptyList(),

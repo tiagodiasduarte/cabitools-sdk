@@ -10,8 +10,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpHeader
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IHttpLogsRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpHeader
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.repository.IHttpLogsRepository
 import pt.tiagodiasduarte.cabitools.sdk.presentation.mapper.toUi
 
 /** A label and its value on the Overview tab. */

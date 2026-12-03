@@ -13,7 +13,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Before
 import org.junit.Test
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpLogItem
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpLogItem
 import java.util.TimeZone
 
 @OptIn(ExperimentalCoroutinesApi::class)
