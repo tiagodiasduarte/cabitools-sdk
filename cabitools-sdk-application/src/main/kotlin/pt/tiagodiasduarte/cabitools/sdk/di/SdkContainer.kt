@@ -1,13 +1,13 @@
 package pt.tiagodiasduarte.cabitools.sdk.di
 
 import android.content.Context
-import pt.tiagodiasduarte.cabitools.sdk.infrastructure.AppInfoRepositoryImpl
-import pt.tiagodiasduarte.cabitools.sdk.infrastructure.DeviceInfoRepositoryImpl
+import pt.tiagodiasduarte.cabitools.sdk.infrastructure.AppInfoRepository
+import pt.tiagodiasduarte.cabitools.sdk.infrastructure.DeviceInfoRepository
 import pt.tiagodiasduarte.cabitools.sdk.infrastructure.HttpLogs
 import pt.tiagodiasduarte.cabitools.sdk.presentation.PresentationDependencies
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.AppInfoRepository
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.DeviceInfoRepository
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.HttpLogsRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IAppInfoRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IDeviceInfoRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IHttpLogsRepository
 import pt.tiagodiasduarte.cabitools.sdk.domain.usecase.GetAppInfoUseCase
 import pt.tiagodiasduarte.cabitools.sdk.domain.usecase.GetDeviceInfoUseCase
 
@@ -16,11 +16,11 @@ internal class SdkContainer(context: Context) : PresentationDependencies {
 
     private val appContext: Context = context.applicationContext
 
-    private val appInfoRepository: AppInfoRepository by lazy { AppInfoRepositoryImpl(appContext) }
-    private val deviceInfoRepository: DeviceInfoRepository by lazy { DeviceInfoRepositoryImpl() }
+    private val appInfoRepository: IAppInfoRepository by lazy { AppInfoRepository(appContext) }
+    private val deviceInfoRepository: IDeviceInfoRepository by lazy { DeviceInfoRepository() }
 
     override val getAppInfo: GetAppInfoUseCase by lazy { GetAppInfoUseCase(appInfoRepository) }
     override val getDeviceInfo: GetDeviceInfoUseCase by lazy { GetDeviceInfoUseCase(deviceInfoRepository) }
 
-    override val httpLogsRepository: HttpLogsRepository by lazy { HttpLogs.repository(appContext) }
+    override val httpLogsRepository: IHttpLogsRepository by lazy { HttpLogs.repository(appContext) }
 }

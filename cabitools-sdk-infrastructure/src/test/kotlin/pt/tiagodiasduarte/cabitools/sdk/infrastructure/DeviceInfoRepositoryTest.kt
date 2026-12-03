@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import pt.tiagodiasduarte.cabitools.sdk.domain.model.DeviceInfo
 
-class DeviceInfoRepositoryImplTest {
+class DeviceInfoRepositoryTest {
 
     @Test
     fun `given build source values when device info is read then it maps them into device info`() {
@@ -17,7 +17,7 @@ class DeviceInfoRepositoryImplTest {
         }
 
         // When
-        val info = DeviceInfoRepositoryImpl(source).getDeviceInfo()
+        val info = DeviceInfoRepository(source).getDeviceInfo()
 
         // Then
         assertEquals(DeviceInfo("samsung", "SM-S918B", "14", 34), info)

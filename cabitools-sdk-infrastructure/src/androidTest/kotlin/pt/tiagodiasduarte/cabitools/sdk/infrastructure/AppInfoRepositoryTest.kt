@@ -8,7 +8,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
-class AppInfoRepositoryImplTest {
+class AppInfoRepositoryTest {
 
     @Test
     fun givenTheRunningPackage_whenAppInfoIsRead_thenItReturnsItsIdAndVersionCode() {
@@ -16,7 +16,7 @@ class AppInfoRepositoryImplTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
 
         // When
-        val info = AppInfoRepositoryImpl(context).getAppInfo()
+        val info = AppInfoRepository(context).getAppInfo()
 
         // Then
         assertEquals(context.packageName, info.applicationId)

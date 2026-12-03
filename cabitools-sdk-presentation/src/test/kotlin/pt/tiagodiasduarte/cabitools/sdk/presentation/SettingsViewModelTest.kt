@@ -15,8 +15,8 @@ import org.junit.Test
 import pt.tiagodiasduarte.cabitools.sdk.presentation.R
 import pt.tiagodiasduarte.cabitools.sdk.domain.model.AppInfo
 import pt.tiagodiasduarte.cabitools.sdk.domain.model.DeviceInfo
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.AppInfoRepository
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.DeviceInfoRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IAppInfoRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IDeviceInfoRepository
 import pt.tiagodiasduarte.cabitools.sdk.domain.usecase.GetAppInfoUseCase
 import pt.tiagodiasduarte.cabitools.sdk.domain.usecase.GetDeviceInfoUseCase
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.CabitoolsRoute
@@ -39,10 +39,10 @@ class SettingsViewModelTest {
         app: AppInfo = AppInfo("com.example.host", "2.3.0", 230L),
         device: DeviceInfo = DeviceInfo("samsung", "SM-S918B", "15", 35),
     ) = SettingsViewModel(
-        getAppInfo = GetAppInfoUseCase(object : AppInfoRepository {
+        getAppInfo = GetAppInfoUseCase(object : IAppInfoRepository {
             override fun getAppInfo() = app
         }),
-        getDeviceInfo = GetDeviceInfoUseCase(object : DeviceInfoRepository {
+        getDeviceInfo = GetDeviceInfoUseCase(object : IDeviceInfoRepository {
             override fun getDeviceInfo() = device
         }),
         dispatcher = dispatcher,

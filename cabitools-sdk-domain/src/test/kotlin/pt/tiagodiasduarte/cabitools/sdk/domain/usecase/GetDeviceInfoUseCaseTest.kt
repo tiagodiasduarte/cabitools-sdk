@@ -3,12 +3,12 @@ package pt.tiagodiasduarte.cabitools.sdk.domain.usecase
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import pt.tiagodiasduarte.cabitools.sdk.domain.model.DeviceInfo
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.DeviceInfoRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IDeviceInfoRepository
 
 class GetDeviceInfoUseCaseTest {
 
     private fun useCase(info: DeviceInfo) = GetDeviceInfoUseCase(
-        object : DeviceInfoRepository {
+        object : IDeviceInfoRepository {
             override fun getDeviceInfo() = info
         },
     )

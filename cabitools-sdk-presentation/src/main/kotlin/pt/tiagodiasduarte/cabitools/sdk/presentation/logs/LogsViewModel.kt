@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.HttpLogsRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IHttpLogsRepository
 import pt.tiagodiasduarte.cabitools.sdk.presentation.mapper.toUi
 
 /** One row of the logs list, already formatted. [status] is null when the call failed. */
@@ -31,7 +31,7 @@ internal data class LogsUiState(
 )
 
 internal class LogsViewModel(
-    private val repository: HttpLogsRepository,
+    private val repository: IHttpLogsRepository,
     private val format: LogFormat = LogFormat(),
 ) : ViewModel() {
 
@@ -46,7 +46,7 @@ internal class LogsViewModel(
     companion object {
         private const val STOP_TIMEOUT_MS = 5_000L
 
-        fun factory(repository: HttpLogsRepository): ViewModelProvider.Factory = viewModelFactory {
+        fun factory(repository: IHttpLogsRepository): ViewModelProvider.Factory = viewModelFactory {
             initializer { LogsViewModel(repository) }
         }
     }

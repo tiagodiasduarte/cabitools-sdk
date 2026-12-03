@@ -4,12 +4,12 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 import pt.tiagodiasduarte.cabitools.sdk.domain.model.AppInfo
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.AppInfoRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IAppInfoRepository
 
 class GetAppInfoUseCaseTest {
 
     private fun useCase(info: AppInfo) = GetAppInfoUseCase(
-        object : AppInfoRepository {
+        object : IAppInfoRepository {
             override fun getAppInfo() = info
         },
     )

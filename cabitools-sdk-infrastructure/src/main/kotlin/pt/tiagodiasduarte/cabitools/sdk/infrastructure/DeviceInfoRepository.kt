@@ -1,11 +1,11 @@
 package pt.tiagodiasduarte.cabitools.sdk.infrastructure
 
 import pt.tiagodiasduarte.cabitools.sdk.domain.model.DeviceInfo
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.DeviceInfoRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IDeviceInfoRepository
 
-public class DeviceInfoRepositoryImpl internal constructor(
+public class DeviceInfoRepository internal constructor(
     private val source: DeviceBuildSource,
-) : DeviceInfoRepository {
+) : IDeviceInfoRepository {
 
     /** Reads the running device through `android.os.Build`. */
     public constructor() : this(AndroidDeviceBuildSource)
