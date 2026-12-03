@@ -7,6 +7,9 @@ import android.os.Build
 import androidx.core.content.pm.PackageInfoCompat
 import pt.tiagodiasduarte.cabitools.sdk.domain.app.model.AppInfo
 import pt.tiagodiasduarte.cabitools.sdk.domain.app.repository.IAppInfoRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.common.DataError
+import pt.tiagodiasduarte.cabitools.sdk.domain.common.Result
+import pt.tiagodiasduarte.cabitools.sdk.infrastructure.common.resultOf
 
 /**
  * Reads the **host** app's package info. `context.packageName` is the host's application id
@@ -16,10 +19,10 @@ public class AppInfoRepository(
     private val context: Context,
 ) : IAppInfoRepository {
 
-    override fun getAppInfo(): AppInfo {
+    override fun getAppInfo(): Result<AppInfo> = resultOf(DataError::System) {
         val packageName = context.packageName
         val packageInfo = context.packageManager.packageInfoOf(packageName)
-        return AppInfo(
+        AppInfo(
             applicationId = packageName,
             versionName = packageInfo.versionName,
             versionCode = PackageInfoCompat.getLongVersionCode(packageInfo),

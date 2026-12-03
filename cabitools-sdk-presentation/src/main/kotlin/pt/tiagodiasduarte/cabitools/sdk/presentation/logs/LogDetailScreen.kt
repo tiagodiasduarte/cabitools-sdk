@@ -93,8 +93,13 @@ internal fun LogDetailScreen(
                 }
             }
             uiState.loaded -> Box(Modifier.fillMaxSize().padding(innerPadding), contentAlignment = Alignment.Center) {
+                val message = if (uiState.loadFailed) {
+                    R.string.cabitools_detail_load_failed
+                } else {
+                    R.string.cabitools_detail_not_found
+                }
                 Text(
-                    text = stringResource(R.string.cabitools_detail_not_found),
+                    text = stringResource(message),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }

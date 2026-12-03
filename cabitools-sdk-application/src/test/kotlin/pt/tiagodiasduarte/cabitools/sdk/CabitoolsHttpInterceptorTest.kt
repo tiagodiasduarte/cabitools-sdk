@@ -13,6 +13,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
+import pt.tiagodiasduarte.cabitools.sdk.domain.common.Result
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpHeader
 import pt.tiagodiasduarte.cabitools.sdk.infrastructure.http.HttpLogs
 
@@ -42,9 +43,10 @@ class CabitoolsHttpInterceptorTest {
 
             // Then
             val repository = HttpLogs.repository(context)
-            val item = repository.observeLogs().first { logs -> logs.isNotEmpty() }.single()
+            val logs = repository.observeLogs().first { (it as Result.Success).data.isNotEmpty() }
+            val item = (logs as Result.Success).data.single()
             assertEquals(server.url("/orders").toString(), item.url)
-            val headers = repository.getLog(item.id)?.request?.headers
+            val headers = (repository.getLog(item.id) as Result.Success).data?.request?.headers
             assertEquals(listOf(HttpHeader("X-Api-Key", "****")), headers)
         }
 }

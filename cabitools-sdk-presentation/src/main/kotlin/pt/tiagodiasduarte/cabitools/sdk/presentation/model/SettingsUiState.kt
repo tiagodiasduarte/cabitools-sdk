@@ -30,6 +30,11 @@ internal data class NavigationRowUi(
     val destination: CabitoolsRoute,
 ) : RowUi
 
+/** A single line of text in place of a section's values, such as when they couldn't be read. */
+internal data class MessageRowUi(
+    @StringRes override val labelRes: Int,
+) : RowUi
+
 /** Text that is either a literal value or a string resource resolved at render time. */
 internal sealed interface UiText {
     data class Plain(val value: String) : UiText

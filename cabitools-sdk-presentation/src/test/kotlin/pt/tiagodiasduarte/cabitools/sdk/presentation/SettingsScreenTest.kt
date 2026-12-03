@@ -18,6 +18,7 @@ import org.robolectric.annotation.Config
 import pt.tiagodiasduarte.cabitools.sdk.presentation.R
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.CabitoolsRoute
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.InfoRowUi
+import pt.tiagodiasduarte.cabitools.sdk.presentation.model.MessageRowUi
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.NavigationRowUi
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.SectionUi
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.SettingsUiState
@@ -137,5 +138,27 @@ class SettingsScreenTest {
 
         // Then
         assertEquals(listOf<CabitoolsRoute>(CabitoolsRoute.Logs), navigations)
+    }
+
+    @Test
+    fun `given an unreadable application section when the screen is shown then it shows its title and a message`() {
+        // Given
+        val uiState = state.copy(
+            sections = listOf(
+                SectionUi(
+                    R.string.cabitools_section_application,
+                    listOf(MessageRowUi(R.string.cabitools_section_unavailable)),
+                ),
+            ) + state.sections.drop(1),
+        )
+
+        // When
+        setContent(uiState)
+
+        // Then
+        composeRule.onNodeWithText("Application").assertIsDisplayed()
+        composeRule.onNodeWithText("Couldn't read this information").assertIsDisplayed()
+        composeRule.onNodeWithText("Samsung SM-S918B").assertIsDisplayed()
+        composeRule.onNodeWithText("Open Logs").assertIsDisplayed()
     }
 }

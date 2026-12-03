@@ -1,6 +1,7 @@
 package pt.tiagodiasduarte.cabitools.sdk.presentation.logs
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import java.util.TimeZone
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -13,11 +14,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import pt.tiagodiasduarte.cabitools.sdk.presentation.R
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpHeader
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpLogDetail
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpMessage
-import java.util.TimeZone
+import pt.tiagodiasduarte.cabitools.sdk.presentation.R
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(AndroidJUnit4::class)
@@ -234,6 +234,19 @@ class LogDetailViewModelTest {
         assertTrue(state.loaded)
         assertNull(state.detail)
     }
+
+    @Test
+    fun `given the log cannot be read when the detail loads then it is loaded with the load failure`() {
+        // Given
+        val repository = FakeHttpLogsRepository(readError = FakeHttpLogsRepository.localError)
+
+        // When
+        val state = LogDetailViewModel(7L, repository, format).uiState.value
+
+        // Then
+        assertEquals(LogDetailUiState(loaded = true, detail = null, loadFailed = true), state)
+    }
+
 
     private fun message(
         body: String?,

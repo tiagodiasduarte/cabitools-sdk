@@ -5,11 +5,13 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import pt.tiagodiasduarte.cabitools.sdk.domain.common.Result
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.repository.IHttpLogsRepository
 import pt.tiagodiasduarte.cabitools.sdk.presentation.mapper.toUi
 
@@ -28,6 +30,10 @@ internal data class LogsUiState(
     val items: List<LogItemUi> = emptyList(),
     /** False until the first list arrives, so the empty message doesn't flash. */
     val loaded: Boolean = false,
+    /** The stored logs couldn't be read. */
+    val loadFailed: Boolean = false,
+    /** Clearing failed; the screen shows a message once, then calls [LogsViewModel.onClearFailedShown]. */
+    val clearFailed: Boolean = false,
 )
 
 internal class LogsViewModel(
@@ -35,12 +41,27 @@ internal class LogsViewModel(
     private val format: LogFormat = LogFormat(),
 ) : ViewModel() {
 
-    val uiState: StateFlow<LogsUiState> = repository.observeLogs()
-        .map { logs -> LogsUiState(items = logs.map { it.toUi(format) }, loaded = true) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), LogsUiState())
+    private val clearFailed = MutableStateFlow(false)
+
+    val uiState: StateFlow<LogsUiState> = combine(repository.observeLogs(), clearFailed) { logs, clearFailed ->
+        when (logs) {
+            is Result.Success -> LogsUiState(
+                items = logs.data.map { it.toUi(format) },
+                loaded = true,
+                clearFailed = clearFailed,
+            )
+            is Result.Failure -> LogsUiState(loaded = true, loadFailed = true, clearFailed = clearFailed)
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), LogsUiState())
 
     fun clear() {
-        viewModelScope.launch { repository.clearLogs() }
+        viewModelScope.launch {
+            if (repository.clearLogs() is Result.Failure) clearFailed.value = true
+        }
+    }
+
+    fun onClearFailedShown() {
+        clearFailed.value = false
     }
 
     companion object {

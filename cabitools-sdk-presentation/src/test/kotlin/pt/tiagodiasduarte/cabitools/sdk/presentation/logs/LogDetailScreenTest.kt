@@ -197,4 +197,17 @@ class LogDetailScreenTest {
         response = response,
         shareText = "GET https://api.example.com/users/42\nAuthorization: ****",
     )
+
+    @Test
+    fun `given the log could not be read when the detail opens then it says so and not that it was deleted`() {
+        // Given
+        val state = LogDetailUiState(loaded = true, loadFailed = true)
+
+        // When
+        setContent(state)
+
+        // Then
+        composeRule.onNodeWithText("Couldn't load this log.").assertIsDisplayed()
+        composeRule.onNodeWithText("This log is no longer available.").assertDoesNotExist()
+    }
 }

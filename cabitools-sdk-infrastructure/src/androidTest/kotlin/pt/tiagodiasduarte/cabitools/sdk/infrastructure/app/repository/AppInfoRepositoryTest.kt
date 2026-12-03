@@ -6,6 +6,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import pt.tiagodiasduarte.cabitools.sdk.domain.common.Result
 
 @RunWith(AndroidJUnit4::class)
 class AppInfoRepositoryTest {
@@ -16,9 +17,10 @@ class AppInfoRepositoryTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
 
         // When
-        val info = AppInfoRepository(context).getAppInfo()
+        val result = AppInfoRepository(context).getAppInfo()
 
         // Then
+        val info = (result as Result.Success).data
         assertEquals(context.packageName, info.applicationId)
         assertTrue("version code should be non-negative", info.versionCode >= 0)
     }
