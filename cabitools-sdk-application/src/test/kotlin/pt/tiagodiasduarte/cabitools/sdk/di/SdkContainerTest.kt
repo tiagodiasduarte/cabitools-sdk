@@ -9,7 +9,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Test
 import org.junit.runner.RunWith
-import pt.tiagodiasduarte.cabitools.sdk.infrastructure.HttpLogs
+import pt.tiagodiasduarte.cabitools.sdk.infrastructure.http.HttpLogs
 
 @RunWith(AndroidJUnit4::class)
 class SdkContainerTest {

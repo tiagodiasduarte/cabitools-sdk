@@ -5,7 +5,7 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
 import okhttp3.Interceptor
-import pt.tiagodiasduarte.cabitools.sdk.infrastructure.HttpLogs
+import pt.tiagodiasduarte.cabitools.sdk.infrastructure.http.HttpLogs
 import pt.tiagodiasduarte.cabitools.sdk.mapper.toHeaderRules
 
 /**

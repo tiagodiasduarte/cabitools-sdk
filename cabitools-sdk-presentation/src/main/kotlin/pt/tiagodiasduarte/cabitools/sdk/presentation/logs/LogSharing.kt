@@ -4,8 +4,8 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpLogDetail
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpMessage
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpLogDetail
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpMessage
 
 /** Copies [text] to the clipboard under [label]. */
 internal fun Context.copyToClipboard(label: String, text: String) {

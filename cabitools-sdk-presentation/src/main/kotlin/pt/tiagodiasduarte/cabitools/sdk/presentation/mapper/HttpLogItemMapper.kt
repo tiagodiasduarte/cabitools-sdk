@@ -1,6 +1,6 @@
 package pt.tiagodiasduarte.cabitools.sdk.presentation.mapper
 
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpLogItem
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpLogItem
 import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.LogFormat
 import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.LogItemUi
 

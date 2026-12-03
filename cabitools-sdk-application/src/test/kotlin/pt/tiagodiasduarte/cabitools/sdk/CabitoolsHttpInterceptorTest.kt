@@ -13,8 +13,8 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpHeader
-import pt.tiagodiasduarte.cabitools.sdk.infrastructure.HttpLogs
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpHeader
+import pt.tiagodiasduarte.cabitools.sdk.infrastructure.http.HttpLogs
 
 @RunWith(AndroidJUnit4::class)
 class CabitoolsHttpInterceptorTest {

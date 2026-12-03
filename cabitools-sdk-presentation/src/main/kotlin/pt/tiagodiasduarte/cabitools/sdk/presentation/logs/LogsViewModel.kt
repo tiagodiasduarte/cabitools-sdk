@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IHttpLogsRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.repository.IHttpLogsRepository
 import pt.tiagodiasduarte.cabitools.sdk.presentation.mapper.toUi
 
 /** One row of the logs list, already formatted. [status] is null when the call failed. */

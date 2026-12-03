@@ -1,8 +1,8 @@
 package pt.tiagodiasduarte.cabitools.sdk.presentation.mapper
 
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.ContentTypes
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpLogDetail
-import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpMessage
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.ContentTypes
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpLogDetail
+import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpMessage
 import pt.tiagodiasduarte.cabitools.sdk.presentation.R
 import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.BodyUi
 import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.JsonPrettyPrinter

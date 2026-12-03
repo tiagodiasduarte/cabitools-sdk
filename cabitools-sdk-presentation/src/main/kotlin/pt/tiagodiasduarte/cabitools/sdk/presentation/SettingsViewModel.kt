@@ -12,8 +12,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import pt.tiagodiasduarte.cabitools.sdk.domain.usecase.GetAppInfoUseCase
-import pt.tiagodiasduarte.cabitools.sdk.domain.usecase.GetDeviceInfoUseCase
+import pt.tiagodiasduarte.cabitools.sdk.domain.app.usecase.GetAppInfoUseCase
+import pt.tiagodiasduarte.cabitools.sdk.domain.device.usecase.GetDeviceInfoUseCase
 import pt.tiagodiasduarte.cabitools.sdk.presentation.mapper.logsSection
 import pt.tiagodiasduarte.cabitools.sdk.presentation.mapper.toSection
 import pt.tiagodiasduarte.cabitools.sdk.presentation.model.SettingsUiState
