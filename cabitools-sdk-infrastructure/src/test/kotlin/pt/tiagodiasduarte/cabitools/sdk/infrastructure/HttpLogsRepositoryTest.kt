@@ -21,7 +21,7 @@ import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpLogItem
 import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpMessage
 
 @RunWith(AndroidJUnit4::class)
-class HttpLogsRepositoryImplTest {
+class HttpLogsRepositoryTest {
 
     private val testScope = TestScope()
     private val db = Room.inMemoryDatabaseBuilder(
@@ -29,7 +29,7 @@ class HttpLogsRepositoryImplTest {
         HttpLogsDatabase::class.java,
     ).allowMainThreadQueries().build()
     private val store = HttpLogsStore(db.httpLogsDao(), testScope.backgroundScope, clock = { NOW })
-    private val repository = HttpLogsRepositoryImpl(store)
+    private val repository = HttpLogsRepository(store)
 
     @After
     fun tearDown() = db.close()

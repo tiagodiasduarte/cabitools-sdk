@@ -2,7 +2,7 @@ package pt.tiagodiasduarte.cabitools.sdk.infrastructure
 
 import android.content.Context
 import okhttp3.Interceptor
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.HttpLogsRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IHttpLogsRepository
 import pt.tiagodiasduarte.cabitools.sdk.infrastructure.http.HeaderRules
 import pt.tiagodiasduarte.cabitools.sdk.infrastructure.http.HttpLogsInterceptor
 import pt.tiagodiasduarte.cabitools.sdk.infrastructure.local.HttpLogsStore
@@ -29,5 +29,5 @@ public object HttpLogs {
     }
 
     /** The recorded calls, for the logs screens. */
-    public fun repository(context: Context): HttpLogsRepository = HttpLogsRepositoryImpl(HttpLogsStore.get(context))
+    public fun repository(context: Context): IHttpLogsRepository = HttpLogsRepository(HttpLogsStore.get(context))
 }

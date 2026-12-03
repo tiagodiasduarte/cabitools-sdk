@@ -4,12 +4,12 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpLogDetail
 import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpLogItem
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.HttpLogsRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IHttpLogsRepository
 
 internal class FakeHttpLogsRepository(
     items: List<HttpLogItem> = emptyList(),
     private val details: Map<Long, HttpLogDetail> = emptyMap(),
-) : HttpLogsRepository {
+) : IHttpLogsRepository {
 
     val logs = MutableStateFlow(items)
     var clears = 0

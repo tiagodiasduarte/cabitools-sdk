@@ -13,7 +13,7 @@ import org.robolectric.annotation.Config
 import pt.tiagodiasduarte.cabitools.sdk.domain.model.AppInfo
 
 @RunWith(AndroidJUnit4::class)
-class AppInfoRepositoryImplTest {
+class AppInfoRepositoryTest {
 
     private val context = ApplicationProvider.getApplicationContext<Context>()
 
@@ -31,7 +31,7 @@ class AppInfoRepositoryImplTest {
     @Config(sdk = [33])
     fun `given an installed host package on API 33 when app info is read then it returns the package info`() {
         // Given
-        val repository = AppInfoRepositoryImpl(context)
+        val repository = AppInfoRepository(context)
 
         // When
         val info = repository.getAppInfo()
@@ -44,7 +44,7 @@ class AppInfoRepositoryImplTest {
     @Config(sdk = [32])
     fun `given an installed host package below API 33 when app info is read then it returns the package info`() {
         // Given
-        val repository = AppInfoRepositoryImpl(context)
+        val repository = AppInfoRepository(context)
 
         // When
         val info = repository.getAppInfo()

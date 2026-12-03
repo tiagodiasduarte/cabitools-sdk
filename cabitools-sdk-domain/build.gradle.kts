@@ -32,7 +32,7 @@ detekt {
 }
 
 dependencies {
-    // HttpLogsRepository exposes a Flow.
+    // IHttpLogsRepository exposes a Flow.
     api(libs.kotlinx.coroutines.core)
 
     testImplementation(libs.junit)

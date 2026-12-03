@@ -6,15 +6,15 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.pm.PackageInfoCompat
 import pt.tiagodiasduarte.cabitools.sdk.domain.model.AppInfo
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.AppInfoRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IAppInfoRepository
 
 /**
  * Reads the **host** app's package info. `context.packageName` is the host's application id
  * (including any variant suffix), not the SDK's namespace.
  */
-public class AppInfoRepositoryImpl(
+public class AppInfoRepository(
     private val context: Context,
-) : AppInfoRepository {
+) : IAppInfoRepository {
 
     override fun getAppInfo(): AppInfo {
         val packageName = context.packageName

@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import pt.tiagodiasduarte.cabitools.sdk.domain.model.HttpHeader
-import pt.tiagodiasduarte.cabitools.sdk.domain.repository.HttpLogsRepository
+import pt.tiagodiasduarte.cabitools.sdk.domain.repository.IHttpLogsRepository
 import pt.tiagodiasduarte.cabitools.sdk.presentation.mapper.toUi
 
 /** A label and its value on the Overview tab. */
@@ -47,7 +47,7 @@ internal data class LogDetailUiState(
 
 internal class LogDetailViewModel(
     private val id: Long,
-    private val repository: HttpLogsRepository,
+    private val repository: IHttpLogsRepository,
     private val format: LogFormat = LogFormat(),
 ) : ViewModel() {
 
@@ -61,7 +61,7 @@ internal class LogDetailViewModel(
     }
 
     companion object {
-        fun factory(id: Long, repository: HttpLogsRepository): ViewModelProvider.Factory = viewModelFactory {
+        fun factory(id: Long, repository: IHttpLogsRepository): ViewModelProvider.Factory = viewModelFactory {
             initializer { LogDetailViewModel(id, repository) }
         }
     }
