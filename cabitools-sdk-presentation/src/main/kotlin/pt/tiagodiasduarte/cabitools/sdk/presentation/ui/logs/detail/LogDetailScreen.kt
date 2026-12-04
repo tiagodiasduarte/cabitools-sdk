@@ -1,4 +1,4 @@
-package pt.tiagodiasduarte.cabitools.sdk.presentation.logs
+package pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.detail
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Box
@@ -32,9 +32,10 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import pt.tiagodiasduarte.cabitools.sdk.presentation.R
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpHeader
+import pt.tiagodiasduarte.cabitools.sdk.presentation.R
 import pt.tiagodiasduarte.cabitools.sdk.presentation.theme.CabitoolsTheme
+import pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.ToolbarIcon
 
 internal const val LOG_DETAIL_CONTENT_TAG = "cabitools_log_detail_content"
 

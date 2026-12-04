@@ -1,4 +1,4 @@
-package pt.tiagodiasduarte.cabitools.sdk.presentation
+package pt.tiagodiasduarte.cabitools.sdk.presentation.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -14,14 +14,16 @@ import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDe
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import pt.tiagodiasduarte.cabitools.sdk.presentation.PresentationDependencies
 import pt.tiagodiasduarte.cabitools.sdk.presentation.R
-import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.LogDetailScreen
-import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.LogDetailViewModel
-import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.LogsScreen
-import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.LogsViewModel
-import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.copyToClipboard
-import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.shareText
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.CabitoolsRoute
+import pt.tiagodiasduarte.cabitools.sdk.presentation.common.SettingsScreen
+import pt.tiagodiasduarte.cabitools.sdk.presentation.common.SettingsViewModel
+import pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.LogsScreen
+import pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.LogsViewModel
+import pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.copyToClipboard
+import pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.detail.LogDetailScreen
+import pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.detail.LogDetailViewModel
+import pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.shareText
 
 /**
  * The screens of the Cabitools Activity: Settings, the logs list and a log's detail.

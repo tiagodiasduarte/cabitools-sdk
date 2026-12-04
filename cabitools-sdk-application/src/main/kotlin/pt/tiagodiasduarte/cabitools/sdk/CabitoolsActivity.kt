@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import pt.tiagodiasduarte.cabitools.sdk.di.SdkContainer
-import pt.tiagodiasduarte.cabitools.sdk.presentation.CabitoolsNavHost
+import pt.tiagodiasduarte.cabitools.sdk.presentation.navigation.CabitoolsNavHost
 import pt.tiagodiasduarte.cabitools.sdk.presentation.theme.CabitoolsTheme
 
 /** Hosts the Cabitools screens. Not exported: only reachable through `Cabitools.open`. */

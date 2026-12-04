@@ -1,4 +1,4 @@
-package pt.tiagodiasduarte.cabitools.sdk.presentation.logs
+package pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

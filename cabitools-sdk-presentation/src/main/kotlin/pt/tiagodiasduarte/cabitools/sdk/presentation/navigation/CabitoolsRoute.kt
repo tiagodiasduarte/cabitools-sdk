@@ -1,4 +1,4 @@
-package pt.tiagodiasduarte.cabitools.sdk.presentation.model
+package pt.tiagodiasduarte.cabitools.sdk.presentation.navigation
 
 import androidx.navigation3.runtime.NavKey
 

@@ -1,4 +1,4 @@
-package pt.tiagodiasduarte.cabitools.sdk.presentation.logs
+package pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

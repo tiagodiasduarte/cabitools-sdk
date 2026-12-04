@@ -1,4 +1,4 @@
-package pt.tiagodiasduarte.cabitools.sdk.presentation.logs
+package pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs
 
 import java.util.TimeZone
 import kotlinx.coroutines.Dispatchers
@@ -41,7 +41,15 @@ class LogsViewModelTest {
             // Then
             assertEquals(listOf(2L, 1L), state.items.map { it.id })
             assertEquals(
-                LogItemUi(2, "POST", "https://api.example.com/orders", "14:31:55", "340 ms", "356 B", "201"),
+                LogItemUi(
+                    2,
+                    "POST",
+                    "https://api.example.com/orders",
+                    "14:31:55",
+                    "340 ms",
+                    "356 B",
+                    "201"
+                ),
                 state.items.first(),
             )
         }

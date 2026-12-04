@@ -1,4 +1,4 @@
-package pt.tiagodiasduarte.cabitools.sdk.presentation.logs
+package pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.detail
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import java.util.TimeZone
@@ -18,6 +18,8 @@ import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpHeader
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpLogDetail
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpMessage
 import pt.tiagodiasduarte.cabitools.sdk.presentation.R
+import pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.FakeHttpLogsRepository
+import pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.LogFormat
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(AndroidJUnit4::class)
@@ -46,7 +48,10 @@ class LogDetailViewModelTest {
         assertEquals("GET /users/42?full=1", ui?.title)
         assertEquals(
             listOf(
-                OverviewRowUi(R.string.cabitools_detail_url, "https://api.example.com/users/42?full=1"),
+                OverviewRowUi(
+                    R.string.cabitools_detail_url,
+                    "https://api.example.com/users/42?full=1"
+                ),
                 OverviewRowUi(R.string.cabitools_detail_method, "GET"),
                 OverviewRowUi(R.string.cabitools_detail_status, "200 OK"),
                 OverviewRowUi(R.string.cabitools_detail_started, "14:31:55.120"),
@@ -82,7 +87,8 @@ class LogDetailViewModelTest {
 
         // Then
         assertTrue(OverviewRowUi(R.string.cabitools_detail_status, "-") in overview)
-        val expectedError = OverviewRowUi(R.string.cabitools_detail_error, "SocketTimeoutException: timeout")
+        val expectedError =
+            OverviewRowUi(R.string.cabitools_detail_error, "SocketTimeoutException: timeout")
         assertEquals(expectedError, overview.last())
     }
 

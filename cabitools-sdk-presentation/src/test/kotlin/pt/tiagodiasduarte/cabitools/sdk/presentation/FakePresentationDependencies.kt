@@ -8,7 +8,7 @@ import pt.tiagodiasduarte.cabitools.sdk.domain.device.model.DeviceInfo
 import pt.tiagodiasduarte.cabitools.sdk.domain.device.repository.IDeviceInfoRepository
 import pt.tiagodiasduarte.cabitools.sdk.domain.device.usecase.GetDeviceInfoUseCase
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.repository.IHttpLogsRepository
-import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.FakeHttpLogsRepository
+import pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.FakeHttpLogsRepository
 
 /** Screens' dependencies backed by fixed values, for tests that render the whole navigation. */
 internal class FakePresentationDependencies(

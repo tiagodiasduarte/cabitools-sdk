@@ -1,4 +1,4 @@
-package pt.tiagodiasduarte.cabitools.sdk.presentation
+package pt.tiagodiasduarte.cabitools.sdk.presentation.navigation
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
@@ -14,7 +14,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.CabitoolsRoute
+import pt.tiagodiasduarte.cabitools.sdk.presentation.FakePresentationDependencies
 import pt.tiagodiasduarte.cabitools.sdk.presentation.theme.CabitoolsTheme
 
 @Config(qualifiers = "w411dp-h891dp")

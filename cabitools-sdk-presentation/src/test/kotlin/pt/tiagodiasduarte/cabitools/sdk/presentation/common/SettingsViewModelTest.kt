@@ -1,4 +1,4 @@
-package pt.tiagodiasduarte.cabitools.sdk.presentation
+package pt.tiagodiasduarte.cabitools.sdk.presentation.common
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -21,11 +21,7 @@ import pt.tiagodiasduarte.cabitools.sdk.domain.device.model.DeviceInfo
 import pt.tiagodiasduarte.cabitools.sdk.domain.device.repository.IDeviceInfoRepository
 import pt.tiagodiasduarte.cabitools.sdk.domain.device.usecase.GetDeviceInfoUseCase
 import pt.tiagodiasduarte.cabitools.sdk.presentation.R
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.CabitoolsRoute
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.InfoRowUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.MessageRowUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.NavigationRowUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.model.UiText
+import pt.tiagodiasduarte.cabitools.sdk.presentation.navigation.CabitoolsRoute
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SettingsViewModelTest {

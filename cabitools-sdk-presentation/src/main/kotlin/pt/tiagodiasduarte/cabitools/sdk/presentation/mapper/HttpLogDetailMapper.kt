@@ -4,13 +4,13 @@ import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.ContentTypes
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpLogDetail
 import pt.tiagodiasduarte.cabitools.sdk.domain.http.model.HttpMessage
 import pt.tiagodiasduarte.cabitools.sdk.presentation.R
-import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.BodyUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.JsonPrettyPrinter
-import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.LogDetailUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.LogFormat
-import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.LogShareText
-import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.MessageUi
-import pt.tiagodiasduarte.cabitools.sdk.presentation.logs.OverviewRowUi
+import pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.detail.BodyUi
+import pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.JsonPrettyPrinter
+import pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.detail.LogDetailUi
+import pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.LogFormat
+import pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.LogShareText
+import pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.detail.MessageUi
+import pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs.detail.OverviewRowUi
 
 private const val NONE = "-"
 

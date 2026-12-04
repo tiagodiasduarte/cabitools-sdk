@@ -1,4 +1,4 @@
-package pt.tiagodiasduarte.cabitools.sdk.presentation.logs
+package pt.tiagodiasduarte.cabitools.sdk.presentation.ui.logs
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -145,7 +145,15 @@ class LogsScreenTest {
     }
 
     private companion object {
-        val success = LogItemUi(1, "POST", "https://api.example.com/orders", "14:31:55", "340 ms", "356 B", "201")
+        val success = LogItemUi(
+            1,
+            "POST",
+            "https://api.example.com/orders",
+            "14:31:55",
+            "340 ms",
+            "356 B",
+            "201"
+        )
     }
 
     @Test
